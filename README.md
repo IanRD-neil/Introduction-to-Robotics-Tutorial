@@ -12,7 +12,7 @@ three tasks:
 |---|---|---|---|
 | 1 | **Pick and place**: moves tokens and blocks from the infeed to the tray, passing through an alignment station. The base code was given by the course. | Done | [`task1-pick-and-place`](task1-pick-and-place/) |
 | 2 | **Stacking**: builds one tower in the tray, alternating token / block. | Done | [`task2-stacking`](task2-stacking/) |
-| 3 | **Integration project: Robot Claw Machine**. Our classmates play an arcade claw machine where the robot is the claw (I/O box buttons, vacuum sensor, 3D-printed parts, HMI). | In design | [`task3-custom-project`](task3-custom-project/) |
+| 3 | **Integration project: Robot Claw Machine**. Our classmates play an arcade claw machine where the robot is the claw (I/O box buttons, buzzer, 3D-printed cabinet, remote control). | Working (testing) | [`task3-custom-project`](task3-custom-project/) |
 
 ## Demos
 
@@ -55,7 +55,9 @@ coordinate system for each fixture. That is explained in
 │   ├── README.md                 <- how the stacking program works and how we tested it
 │   └── Main.prg                  <- SPEL+ program (uses the same points as Task 1)
 ├── task3-custom-project/
-│   └── README.md                 <- Task 3 concept and plan (claw machine)
+│   ├── README.md                 <- how the claw machine works, I/O and remote control
+│   ├── Main.prg                  <- SPEL+ program (game + I/O test)
+│   └── Points.pts                <- points of the project (P20-P22 for Task 3)
 └── media/                        <- GIFs and photos of the runs
 ```
 
@@ -79,4 +81,6 @@ coordinate system for each fixture. That is explained in
 | Nov 21, 2026 | Task 2 (stacking): wrote the program, did the dry run without I/O and then the full run with the vacuum. The tower was built correctly. |
 | Nov 22, 2026 | Added the videos (as GIFs) and photos of Task 1 and Task 2. |
 | Nov 23, 2026 | Chose the Task 3 project: a robot claw machine. |
-| Next | Map the I/O box signals and build the first version of the claw machine. |
+| Nov 24-30, 2026 | Task 3 program (first versions) and CAD of the cabinet and capsules. Fixed our Tool 1 / locals after another group changed them. |
+| Dec 5, 2026 | Task 3: cabinet printed and screwed to the table, points taught, I/O box re-wired (buzzer on output 12) and the claw machine working with vacuum. Played it fully automatic with the I/O box (Remote I/O + Auto). |
+| Next | Vacuum pressure switch input, capsules as prizes, wiring diagram and video. |

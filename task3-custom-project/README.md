@@ -1,9 +1,10 @@
 # Task 3 - Robot Claw Machine
 
-**Status (Dec 5, 2026): working on the real robot, fully automatic with the I/O box.**
-The claw grabs the tokens with the vacuum, takes them to the prize hole and they
-come out at the front of the cabinet. The game is played only with the buttons
-of the I/O box, without touching the PC.
+**Status (Dec 5, 2026): finished and tested on the real robot, fully automatic
+with the I/O box.** The claw grabs our printed prize capsules with the vacuum,
+the vacuum pressure switch tells if you really won, and the prize comes out at
+the front of the cabinet. The game is played only with the buttons of the I/O
+box, without touching the PC.
 
 <table>
   <tr>
@@ -17,7 +18,7 @@ of the I/O box, without touching the PC.
 </table>
 
 Files:
-- [`Main.prg`](Main.prg) (v1.13). It has two programs:
+- [`Main.prg`](Main.prg) (v1.21). It has two programs:
   - `main`: the game.
   - `main1`: I/O test, prints every input that changes (we used it to find
     which input each button is connected to).
@@ -25,31 +26,33 @@ Files:
   the Task 3 ones, the others are from Task 1/2).
 
 For the integration task we turned the robot cell into an arcade **claw
-machine**. The robot is the claw and the vacuum nozzle grabs the prize. For now
-the prizes are the course tokens and blocks (our printed capsules have a rough
-top from the FDM printer and the vacuum doesn't seal on them yet).
+machine**. The robot is the claw and the vacuum nozzle grabs the prize. The
+prizes are 3D-printed capsules (32 mm diameter, 20 mm high) with a candy inside.
 
 ## How to play
 
 | Button | Type | What it does |
 |---|---|---|
 | Blue | push button | Turns the machine on (Remote Start). During the game: stops the **left/right** sweep |
-| Green | latching | Starts a game |
+| Green | latching | Switch it ON to start a game |
 | White | push button | Stops the **front/back** sweep |
-| Orange | latching | Clears the score |
-| Red | latching | Ends the program (the claw goes up and back home first) |
+| Orange | latching | Switch it ON to clear the score |
+| Red | latching | Switch it ON to end the program (the claw goes up and back home first) |
 
 1. Press **blue** once: the robot goes straight up and waits above the prize hole.
-2. Press **green**: 2 beeps, the claw goes to the front-left corner and starts
-   moving left and right. Press **blue** to stop it.
+2. Switch **green** ON: 2 beeps, the claw goes slowly to the front-left corner
+   and starts moving left and right. Press **blue** to stop it.
 3. Now it moves front and back. Press **white** to stop it over the prize.
-4. It goes down with the vacuum on, picks the prize, goes back to the hole and
-   releases it. The prize falls down the shaft, slides on the ramp inside the
-   cabinet and comes out at the PRIZE tray. 3 beeps = win, 1 long beep = miss.
-5. The claw keeps sweeping until you press the button (there is no time limit).
+4. It goes down with the vacuum on, lifts the capsule, goes back to the hole
+   (a bit higher) and releases it. The capsule falls down the shaft, slides on
+   the ramp inside the cabinet and comes out at the PRIZE tray.
+5. **YOU WIN** = 3 short beeps, **Missed** = 1 long beep.
+6. For the next game switch green OFF (nothing happens) and ON again.
 
-For the latching buttons the program doesn't look at "on" or "off", it looks
-for a **change**, so it doesn't matter in which position they were left.
+The claw keeps sweeping until you press the button (there is no time limit).
+The latching buttons (green, orange, red) only do something when they are
+switched **ON**. Switching them OFF does nothing, so they can't start a game
+by accident.
 
 ## How it works
 
@@ -85,7 +88,9 @@ coordinates (CAD: about 70.5 / -69), so the points are good.
 | P22 | `HoleDrop` | Above the centre of the prize hole (only X and Y are used) |
 
 The labels are empty in the point file, the names come from `#define` in the
-program. Only 3 points to teach, everything else is calculated.
+program. Only 3 points to teach, everything else is calculated. The points were
+taught on a token (6 mm), and `PrizeAbove = 14` adds the extra height of a
+capsule (20 mm). For tokens or blocks, `PrizeAbove = 0`.
 
 ### Sweeps
 
@@ -94,6 +99,39 @@ but `P*` gave error 4066. Now the claw moves in small steps (4 mm) with `CP`
 and the program checks the button between steps, so it stops where you press
 and we already know the position (no need to read it back).
 
+### Did you really win? (vacuum pressure switch)
+
+The cell has a Chelic **PSV-40-02** vacuum switch on the nozzle line. Its OUT1
+(black cable) goes to **input 16**. We measured the vacuum with the display:
+
+| Nozzle | Vacuum |
+|---|---|
+| Vacuum off | ~0 kPa |
+| Vacuum on, nozzle free | ~ -44 kPa |
+| Holding a token / block / capsule | ~ -51 to -54 kPa |
+
+The difference is not big, so the automatic setting of the sensor didn't work
+(it turned ON as soon as the vacuum was on). We set it by hand:
+
+| Setting | Value |
+|---|---|
+| Unit | kPa |
+| OUT1 | `1nO` (normally open) |
+| OUT2 | `2nC` (not used by us) |
+| Response time | 192 ms |
+| Set mode | manual |
+| P_1 / P_2 | **-50.0 / -47.0** |
+
+Note: with P_1 = -47 and P_2 = -50 the sensor was in window mode and never
+turned on. It seems to compare the values without the minus sign, so for
+hysteresis mode P_1 has to be the stronger vacuum.
+
+The program checks the sensor twice:
+1. At the bottom, after going down (waits up to 2 s for the vacuum to build up).
+2. Above the prize hole, just before releasing (up to 0.5 s). **This one
+   decides**: if the prize fell on the way it's a miss, and if the vacuum was
+   slow at the bottom but the claw is holding the prize at the top, it's a win.
+
 ### Safety
 
 - **Safe start:** the first move is always straight up, then over to the hole
@@ -101,13 +139,18 @@ and we already know the position (no need to read it back).
   straight to the hole and the claw hit the cabinet, that's why.)
 - All the moves inside the cabinet are straight lines (`Move`), and all the
   up/down moves are slow (60 mm/s at 100 %), so there is time to press the
-  emergency stop.
+  emergency stop. Going to the start corner and back to the hole are also
+  slower (`CornerS`, `HoleS`).
 - `SpeedPct = 50`: speed factor of the whole program. It works like the Speed
   Factor of the Run Window, but also in Auto / Remote mode.
-- **No-grab zones:** over the prize hole the claw doesn't go down. Next to the
-  green guard of the hole it only goes down half way, because the elbow of the
-  vacuum tube sticks out about 36 mm to the side and would hit the guard (the
-  guard is 19 mm higher than a token).
+- Carrying the prize: it lifts to 70 mm (`CarryH`), so the capsule passes well
+  above the green guard of the hole.
+- **Guard zone:** the elbow of the vacuum tube sticks out about 36 mm to the
+  side of the nozzle. With tokens it would hit the green guard of the hole
+  (19 mm higher than a token), so near the guard (45 mm) the claw only goes
+  down half way. With capsules the elbow stays above the guard, so the zone is
+  only 12 mm (where the suction cup itself would touch the guard). The program
+  picks the zone from `PrizeAbove`.
 - The red button also works during the sweeps.
 
 ## I/O
@@ -115,6 +158,7 @@ and we already know the position (no need to read it back).
 | Signal | I/O | Board pin |
 |---|---|---|
 | Red / orange / green / blue / white buttons | Input 0 / 1 / 2 / 3 / 4 | (already wired) |
+| Vacuum switch OUT1 (prize held) | Input 16 | |
 | Vacuum | Output 8 | |
 | Buzzer (yellow cable) | Output 12 | pin 44 |
 | I/O box power: brown (+24 V), black (0 V) | free +V and -V terminals of the 24 V supply | |
@@ -155,8 +199,13 @@ Defaults (the controller is shared with other groups).
 - **v1.8 - v1.11:** safe start (straight up first), higher home position,
   claw goes 1 mm lower to grab, medium sweep speed, slow up/down moves, no
   limit of sweeps, red button works during the sweeps, new input numbers.
-- **v1.12:** no-grab / half-way zone next to the guard of the prize hole.
-- **v1.13:** `SpeedPct` speed factor (50 %).
+- **v1.12 - v1.13:** safety zone next to the guard of the prize hole and
+  `SpeedPct` speed factor (50 %).
+- **v1.14 - v1.16:** slower move to the start corner and back to the hole,
+  latching buttons only act when switched ON.
+- **v1.17 - v1.21:** vacuum switch on input 16 (real win / miss), capsules as
+  prizes (`PrizeAbove`), higher carry height, smaller guard zone and no hole
+  zone with capsules, second sensor check above the hole.
 
 ## Plan
 
@@ -165,9 +214,7 @@ Defaults (the controller is shared with other groups).
 - [x] Design the cabinet and the prize capsules (CAD) and print them
 - [x] Teach the points and test with vacuum on the real robot
 - [x] Play with the I/O box only (Remote I/O + Auto)
-- [ ] Vacuum pressure switch input, so the program really knows if it caught
-      the prize (now it always says "YOU WIN")
-- [ ] Make the vacuum work on the printed capsules (smoother top)
-- [ ] Automatic refill from the infeed + prize counter
-- [ ] HMI screen (if the HMI works)
+- [x] Vacuum pressure switch, so the program really knows if it caught the prize
+- [x] Printed capsules as prizes
 - [ ] Wiring diagram (PDF), video + final documentation
+- [ ] Optional: automatic refill from the infeed, HMI screen

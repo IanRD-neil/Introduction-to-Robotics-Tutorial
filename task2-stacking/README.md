@@ -74,8 +74,8 @@ flowchart TD
 | `PartH` | 6.0 mm | Thickness of one part |
 | `PlaceGap` | 0.5 mm | The part is released 0.5 mm above the tower, so the nozzle never pushes down on it |
 | `ApproachH` | 40 mm | Height above the tower before going down |
-| `FastS` | 200 mm/s (we started with 100) | Normal linear speed |
-| `SlowS` | 100 mm/s (we started with 30) | Linear speed for the last move down onto the tower |
+| `FastS` | 500 mm/s (we started with 100) | Normal linear speed |
+| `SlowS` | 500 mm/s (we started with 30) | Linear speed for the last move down onto the tower |
 | `UseIO` | True / False | Turns the vacuum (output 8) on or off for the whole program |
 
 ### Height calculation
@@ -128,8 +128,8 @@ same idea, the first pick is `-Z(54)` and the last level is `-Z(114.5)`):
 
 ### Tool and locals set by code
 
-At the start of `main` the program writes Tool 1 and Locals 1 and 3 with
-`TLSet` and `Local`. We added this after 24/11, when another group changed
+At the start of `main` the program writes Tool 1 and Local 1 with
+`TLSet` and `Local` (Local 3 too until 08/12, see the update below). We added this after 24/11, when another group changed
 them in the shared controller and our points stopped working. The values and
 the full story are in [`docs/workcell-setup.md`](../docs/workcell-setup.md#6-our-tool-and-local-values-robot-2).
 
@@ -168,23 +168,34 @@ The program is tested in two steps, changing only one line:
 | The part stays stuck on the nozzle | Increase the `Wait` in `VacOff` (for example 0.8 s) |
 | The part hits something on the way from the infeed to the tray | Increase `ApproachH` (for example 60) |
 
-## Update 08/12: 10 + 10 and new points
+## Update 08/12: 10 + 10, block first and new points
 
-For the final exam the stacking has to be done with 10 tokens and 10 blocks, so
-we changed `NTokens` and `NBlocks` to 10 and made the program a bit faster
-(`FastS` 200, `SlowS` 100).
+For the final exam the stacking has to be done with 10 tokens and 10 blocks.
+What we changed in [`Main.prg`](Main.prg):
+
+- `NTokens` and `NBlocks` = 10 (the tower has 20 levels, ~120 mm).
+- The tower now **starts with a block**: in the loop the block is picked first,
+  then the token. It is still built in the same pocket (`Tray_Token`).
+- Faster: `FastS` 500 and `SlowS` 500.
+- **Local 3 is not set by code anymore.** In the exam the tray is changed and
+  we have to use the Local 3 from the setup (Task 1), so the `Local 3` line is
+  commented. Tool 1 and Local 1 are still set by code, because the infeed
+  doesn't change. Before running the program, Local 3 has to be set (setup or
+  Command Window).
 
 That day the controller had a different Tool 1 and different locals again
 (another group was using it), and the nozzle was not picking the parts
-centered, so we taught the infeed and tray points again. The new points are in
+centered, so we taught the infeed and tray points again. At first the infeed
+points were saved in Local 3 by mistake, then we moved them back to Local 1
+(the infeed doesn't move when the tray changes). The new points are in
 [`Points.pts`](Points.pts) in this folder (Task 1 still has the old ones):
 
 | Point | Local | X | Y | Z |
 |---|---|---|---|---|
-| Infeed_Token | 3 | -49.718 | 109.05 | 0.476 |
-| Infeed_Block | 3 | -45.074 | 133.655 | 1.925 |
-| Tray_Token | 3 | 13.108 | 81.791 | 4.655 |
-| Tray_Block | 3 | 43.659 | 81.931 | 2.78 |
+| Infeed_Token | 1 | 18.577 | 12.415 | -0.965 |
+| Infeed_Block | 1 | 23.221 | 37.02 | -0.777 |
+| Tray_Token | 3 | 13.108 | 81.791 | -2.359 |
+| Tray_Block | 3 | 43.659 | 81.931 | -2.442 |
 
 ## Notes
 

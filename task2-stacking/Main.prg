@@ -41,8 +41,8 @@ Function main
 		PartH = 6.0
 	PlaceGap = 0.5
 	ApproachH = 40
-	FastS = 200         ' 100 while testing, 500 when everything works
-	SlowS = 100           ' keep it low, this is the move onto the tower
+	FastS = 500      ' 100 while testing, 500 when everything works
+	SlowS = 500           ' keep it low, this is the move onto the tower
 	UseIO = True         ' step 1: False (dry run, no I/O)  step 2: True (with I/O)
 
 	Motor On
@@ -55,7 +55,7 @@ Function main
 	' Our tool and locals (same values as in docs/workcell-setup.md)
 	TLSet 1, XY(-0.762, -2.677, 74.499, 0, 0, 0)       ' vacuum nozzle
 	Local 1, XY(336.263, -34.705, 16.586, 0, 0, 180)   ' infeed
-	Local 3, XY(404.558, 61.930, 16.585, 0, 0, 180)    ' tray
+    ' Local 3, XY(404.558, 61.930, 16.585, 0, 0, 180    ' tray
 	Tool 1
 
 	TokLeft = NTokens
@@ -74,16 +74,17 @@ Function main
 	' Alternate token, block, token, block... until the infeed is empty
 	Do While TokLeft > 0 Or BlkLeft > 0
 
-		If TokLeft > 0 Then
-			Pick_Token(TokLeft - 1)      ' top part of the stack
-			TokLeft = TokLeft - 1
+		If BlkLeft > 0 Then
+			Pick_Block(BlkLeft - 1)
+			BlkLeft = BlkLeft - 1
 			Place_Stack(StackLvl)
 			StackLvl = StackLvl + 1
 		EndIf
 
-		If BlkLeft > 0 Then
-			Pick_Block(BlkLeft - 1)
-			BlkLeft = BlkLeft - 1
+
+		If TokLeft > 0 Then
+			Pick_Token(TokLeft - 1)      ' top part of the stack
+			TokLeft = TokLeft - 1
 			Place_Stack(StackLvl)
 			StackLvl = StackLvl + 1
 		EndIf

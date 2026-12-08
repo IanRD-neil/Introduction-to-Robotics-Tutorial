@@ -14,6 +14,8 @@ level 0   token   <- inside the round pocket of the tray
 ```
 
 With 5 tokens and 5 blocks the tower has 10 levels (60 mm high).
+For the final exam we have to use **10 tokens and 10 blocks**, so now the tower
+has 20 levels (120 mm high).
 
 In this task the alignment station is **not used**, so the program only needs
 2 locals: **Local 1 (infeed)** and **Local 3 (tray)**.
@@ -37,7 +39,7 @@ File: [`Main.prg`](Main.prg) (SPEL+, Epson RC+).
 | Where the parts go | Each part in its own pocket (30 mm apart in Y) | All parts in the **same pocket**, one on top of the other |
 | Order | First all tokens, then all blocks | Alternating: token, block, token, block... |
 | Alignment station | Yes (Local 2) | No |
-| Points | 7 points | Same points, only `Infeed_Token`, `Infeed_Block`, `Tray_Token` and `Retract_Safe` are used. **No new points.** |
+| Points | 7 points | Same 7 points, only `Infeed_Token`, `Infeed_Block`, `Tray_Token` and `Retract_Safe` are used. On 08/12 we re-taught the infeed and tray points, they are in [`Points.pts`](Points.pts) |
 | Index of the part | Global counters changed inside the functions | Passed as a **parameter** to each function |
 | Going down to place | `Move` after a `Go ... CP` | `Go` without `CP` + slow straight `Move` (`SpeedS SlowS`) so it doesn't hit the tower |
 | Vacuum | `On 8` / `Off 8` directly | `VacOn()` / `VacOff()`, controlled by the `UseIO` switch |
@@ -68,12 +70,12 @@ flowchart TD
 
 | Variable | Value | Meaning |
 |---|---|---|
-| `NTokens`, `NBlocks` | 5, 5 | How many parts are in each infeed stack |
+| `NTokens`, `NBlocks` | 10, 10 (5, 5 before the exam setup) | How many parts are in each infeed stack |
 | `PartH` | 6.0 mm | Thickness of one part |
 | `PlaceGap` | 0.5 mm | The part is released 0.5 mm above the tower, so the nozzle never pushes down on it |
 | `ApproachH` | 40 mm | Height above the tower before going down |
-| `FastS` | 100 mm/s (500 once everything works) | Normal linear speed |
-| `SlowS` | 30 mm/s | Linear speed for the last move down onto the tower |
+| `FastS` | 200 mm/s (we started with 100) | Normal linear speed |
+| `SlowS` | 100 mm/s (we started with 30) | Linear speed for the last move down onto the tower |
 | `UseIO` | True / False | Turns the vacuum (output 8) on or off for the whole program |
 
 ### Height calculation
@@ -87,7 +89,8 @@ Same as in Task 1, in our locals **-Z is up**.
   `Tray_Token -Z(lvl * PartH + PlaceGap)`.
 
 The infeed goes **down** 6 mm each time (the stack gets smaller) and the tower
-goes **up** 6 mm each time:
+goes **up** 6 mm each time. This is the table for 5 + 5 (with 10 + 10 it's the
+same idea, the first pick is `-Z(54)` and the last level is `-Z(114.5)`):
 
 | # | Part | Index in the infeed | Pick offset | Tower level | Release offset |
 |---|---|---|---|---|---|
@@ -164,6 +167,24 @@ The program is tested in two steps, changing only one line:
 | The tower is not straight / a part falls | Lower `SlowS` (for example 20). If it's always shifted to the same side, re-teach `Tray_Token` |
 | The part stays stuck on the nozzle | Increase the `Wait` in `VacOff` (for example 0.8 s) |
 | The part hits something on the way from the infeed to the tray | Increase `ApproachH` (for example 60) |
+
+## Update 08/12: 10 + 10 and new points
+
+For the final exam the stacking has to be done with 10 tokens and 10 blocks, so
+we changed `NTokens` and `NBlocks` to 10 and made the program a bit faster
+(`FastS` 200, `SlowS` 100).
+
+That day the controller had a different Tool 1 and different locals again
+(another group was using it), and the nozzle was not picking the parts
+centered, so we taught the infeed and tray points again. The new points are in
+[`Points.pts`](Points.pts) in this folder (Task 1 still has the old ones):
+
+| Point | Local | X | Y | Z |
+|---|---|---|---|---|
+| Infeed_Token | 3 | -49.718 | 109.05 | 0.476 |
+| Infeed_Block | 3 | -45.074 | 133.655 | 1.925 |
+| Tray_Token | 3 | 13.108 | 81.791 | 4.655 |
+| Tray_Block | 3 | 43.659 | 81.931 | 2.78 |
 
 ## Notes
 

@@ -36,13 +36,13 @@ Integer StackLvl     ' tower level where the next part goes
 
 Function main
 
-	NTokens = 5
-	NBlocks = 5
-	PartH = 6.0
+	NTokens = 10
+	NBlocks = 10
+		PartH = 6.0
 	PlaceGap = 0.5
 	ApproachH = 40
-	FastS = 100          ' 100 while testing, 500 when everything works
-	SlowS = 30           ' keep it low, this is the move onto the tower
+	FastS = 200         ' 100 while testing, 500 when everything works
+	SlowS = 100           ' keep it low, this is the move onto the tower
 	UseIO = True         ' step 1: False (dry run, no I/O)  step 2: True (with I/O)
 
 	Motor On

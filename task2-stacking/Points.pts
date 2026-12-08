@@ -1,0 +1,130 @@
+ENVT0100,LM:2026/12/08 02:30:30:621,DS:0000001720,CS:03883,MA:08-F9-7E-F5-14-63,EI:           
+sVersion="1.0.0"
+nDisplayMode=4
+nNumberOfPoints=7
+Point1 {
+	nNumber=1
+	sLabel="Infeed_Token"
+	sDescription="Pick and Place"
+	rX=-49.718
+	rY=109.05
+	rZ=0.476
+	rU=0
+	rV=0
+	rW=0
+	nLocal=3
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}
+Point2 {
+	nNumber=2
+	sLabel="Infeed_Block"
+	sDescription="Pick and Place"
+	rX=-45.074
+	rY=133.655
+	rZ=1.925
+	rU=0
+	rV=0
+	rW=0
+	nLocal=3
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}
+Point3 {
+	nNumber=3
+	sLabel="Align_Token"
+	sDescription="Pick and place"
+	rX=24.836
+	rY=9.062
+	rZ=-3.764
+	rU=0
+	rV=0
+	rW=0
+	nLocal=2
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}
+Point4 {
+	nNumber=4
+	sLabel="Align_Block"
+	sDescription="Pick and Place"
+	rX=30.563
+	rY=32.307
+	rZ=-3.264
+	rU=0
+	rV=0
+	rW=0
+	nLocal=2
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}
+Point5 {
+	nNumber=5
+	sLabel="Tray_Token"
+	sDescription="Pick and Place"
+	rX=13.108
+	rY=81.791
+	rZ=4.655
+	rU=0
+	rV=0
+	rW=0
+	nLocal=3
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}
+Point6 {
+	nNumber=6
+	sLabel="Tray_Block"
+	sDescription="Pick and Place"
+	rX=43.659
+	rY=81.931
+	rZ=2.78
+	rU=0
+	rV=0
+	rW=0
+	nLocal=3
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}
+Point7 {
+	nNumber=7
+	sLabel="Retract_Safe"
+	sDescription="Pick and Place"
+	rX=-58.59
+	rY=-32.654
+	rZ=-102.245
+	rU=-90
+	rV=0
+	rW=0
+	nLocal=1
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}

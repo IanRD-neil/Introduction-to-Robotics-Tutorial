@@ -259,4 +259,5 @@ first) and doesn't cut the program.
 - [x] Wiring diagram (PDF) and CAD files in the repo (Dec 13)
 - [ ] Video + final documentation
 - [ ] Check the vacuum switch thresholds again (one wrong "Missed" on Dec 13)
-- [ ] Optional: automatic refill from the infeed, HMI screen
+- [ ] Optional: automatic refill from the infeed
+- [ ] HMI screen to play with arrows (robot code ready, screen in progress, see [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-claw-machine-with-arrows---in-progress))

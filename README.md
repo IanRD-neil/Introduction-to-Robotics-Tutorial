@@ -86,5 +86,5 @@ coordinate system for each fixture. That is explained in
 | Dec 5, 2026 | Task 3: cabinet printed and screwed to the table, points taught, I/O box re-wired (buzzer on output 12) and the claw machine working with vacuum. Played it fully automatic with the I/O box (Remote I/O + Auto). |
 | Dec 5, 2026 (night) | Task 3 finished: vacuum pressure switch set by hand and used to detect real wins, printed capsules as prizes, final test of everything in automatic mode. |
 | Dec 8, 2026 | Task 2 changed for the exam: 10 + 10 parts, the tower starts with a block, new infeed and tray points. |
-| Dec 13, 2026 | Task 2 final version: tower on the table (`Stack_Base`), measured part heights, release fix, smooth `Jump3` arch moves, automatic with the I/O box. From 65 s to 45.5 s for 20 parts; 8 of 10 test runs built the full tower. |
-| Next | Find out why 2 of the 10 Task 2 runs missed parts. Wiring diagram (PDF) and video of Task 3. |
+| Dec 13, 2026 | Task 2 final version: tower on the table (`Stack_Base`), measured part heights, release fix, smooth `Jump3` arch moves, automatic with the I/O box. From 65 s to 45.5 s for 20 parts; 8 of 10 test runs built the full tower. Task 3: cabinet moved a little, taught the two reference marks again and played it again. |
+| Next | Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"). HMI. Wiring diagram (PDF) and video of Task 3. |

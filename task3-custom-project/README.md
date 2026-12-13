@@ -6,6 +6,10 @@ the vacuum pressure switch tells if you really won, and the prize comes out at
 the front of the cabinet. The game is played only with the buttons of the I/O
 box, without touching the PC.
 
+**Update (Dec 13, 2026):** the cabinet was moved a little on the table, so we
+taught RefA (P20) and RefB (P21) again (they changed about 1-2 mm). The program
+didn't need any change, it calculates everything again from the marks.
+
 <table>
   <tr>
     <td align="center"><img src="../media/task3-cabinet-front.jpg" width="300"></td>
@@ -79,6 +83,26 @@ Check with our points: the distance between the marks came out 228.1 mm (CAD:
 231.9 mm) and the prize hole came out at X 70.5 / Y -67.8 mm in cabinet
 coordinates (CAD: about 70.5 / -69), so the points are good.
 
+After moving the cabinet (Dec 13) the program printed 229.2 mm between the
+marks and the hole at X 72.3 / Y -68.0. HoleDrop (P22) was not taught again,
+it is about 2 mm off the centre of the hole, but the hole is about 55 mm wide
+so it still drops fine.
+
+| Point | X | Y | Z | U | V | W |
+|---|---|---|---|---|---|---|
+| P20 RefA | 527.731 | 52.796 | 117.871 | 29.429 | 0 | -180 |
+| P21 RefB | 364.901 | -108.520 | 115.937 | 29.429 | 0 | -180 |
+| P22 HoleDrop | 374.377 | 40.463 | 153.852 | 29.429 | 0 | -180 |
+
+(Dec 5 values: P20 525.604 / 52.718 / 117.979, P21 363.656 / -107.912 /
+115.937, P22 the same.)
+
+**If the cabinet is moved:** teach P20 and P21 again with Tool 1 and **Local
+0**, with the nozzle just touching the top of a token (6 mm) on each "+" mark
+(not the floor, or the claw goes 6 mm too low and pushes the capsules). Then
+P22 above the centre of the hole. Check that the distance printed at the start
+is still about 228-230 mm.
+
 ### Points (Tool 1, Local 0, nozzle pointing down: V = 0, W = 180)
 
 | Point | Name in the code | Where |
@@ -131,6 +155,10 @@ The program checks the sensor twice:
 2. Above the prize hole, just before releasing (up to 0.5 s). **This one
    decides**: if the prize fell on the way it's a miss, and if the vacuum was
    slow at the bottom but the claw is holding the prize at the top, it's a win.
+
+Dec 13: in one game it said "Missed" but the claw had the prize. The margin
+between -44 kPa (free) and -50 kPa (ON) is small, so we have to check on the
+display how much vacuum it gets now and maybe change P_1 / P_2 again.
 
 ### Safety
 
@@ -186,6 +214,10 @@ To go back: connect, choose "Switch the controller to Program mode",
 Control Device = PC, Start Mode = Program and Remote Control Inputs >
 Defaults (the controller is shared with other groups).
 
+Note: our Task 2 uses Stop = **0** (red button). Before playing Task 3, put
+Stop back to **Not used**, so the red button ends the game in order (goes up
+first) and doesn't cut the program.
+
 ## Changes
 
 - **v1 - v1.2 (Nov):** first version with `Till` sweeps, then changed for the
@@ -217,4 +249,5 @@ Defaults (the controller is shared with other groups).
 - [x] Vacuum pressure switch, so the program really knows if it caught the prize
 - [x] Printed capsules as prizes
 - [ ] Wiring diagram (PDF), video + final documentation
+- [ ] Check the vacuum switch thresholds again (one wrong "Missed" on Dec 13)
 - [ ] Optional: automatic refill from the infeed, HMI screen

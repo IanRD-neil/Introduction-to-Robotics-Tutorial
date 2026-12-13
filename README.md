@@ -40,6 +40,10 @@ Before writing any code we had to calibrate the tool (TCP) and define a local
 coordinate system for each fixture. That is explained in
 [`docs/workcell-setup.md`](docs/workcell-setup.md), and both tasks depend on it.
 
+For the exam the three tasks are also run from a **touch screen (HMI)**:
+Weintek MT8072iP connected to the controller by Ethernet. How we set it up and
+the problems we found are in [`hmi/README.md`](hmi/README.md).
+
 ## Repository structure
 
 ```
@@ -61,6 +65,8 @@ coordinate system for each fixture. That is explained in
 │   ├── Points.pts                <- points of the project (P20-P22 for Task 3)
 │   ├── wiring/                   <- wiring diagram (PDF), I/O pin table, photos of the panel
 │   └── cad/                      <- 3D-printed cabinet and capsules (STL, STEP, CadQuery code)
+├── hmi/
+│   └── README.md                 <- Weintek HMI: settings, one project with the 3 tasks, problems we solved
 └── media/                        <- GIFs and photos of the runs
 ```
 
@@ -90,4 +96,5 @@ coordinate system for each fixture. That is explained in
 | Dec 8, 2026 | Task 2 changed for the exam: 10 + 10 parts, the tower starts with a block, new infeed and tray points. |
 | Dec 13, 2026 | Task 2 final version: tower on the table (`Stack_Base`), measured part heights, release fix, smooth `Jump3` arch moves, automatic with the I/O box. From 65 s to 45.5 s for 20 parts; 8 of 10 test runs built the full tower. Task 3: cabinet moved a little, taught the two reference marks again and played it again. |
 | Dec 13, 2026 (later) | Task 3 documentation: wiring diagram (PDF) with the pin table of the I/O board, photos of the panel, and all the CAD files (STL + STEP + code). |
-| Next | Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"). HMI. Video of Task 3. |
+| Dec 13, 2026 (night) | HMI working: one RC+ project (`Final_HMI`) with the three tasks, and from the Weintek screen we can log in, choose Task 1/2/3 and START / PAUSE / CONTINUE / STOP / RESET. Found that the Weintek driver reads the RC+ 5 status shifted by one flag and fixed the lamp addresses. Started the Task 3 "joystick" mode for the HMI. |
+| Next | Check the precision of the tasks when they run from the HMI. Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"), finish the CLAW window of the HMI, video. |

@@ -124,6 +124,19 @@ Local 3, XY(404.558, 61.930, 16.585, 0, 0, 180)    ' tray
 
 Task 3 only sets Tool 1, because its points are taught in Local 0 (world).
 
+Since 13/12 the final Task 2 sets Tool 1, **Local 1 and Local 2** (the tower is
+built on the table next to the alignment station, on `Stack_Base` in Local 2),
+and it doesn't use Local 3 anymore:
+
+```
+TLSet 1, XY(-0.762, -2.677, 74.499, 0, 0, 0)       ' vacuum nozzle
+Local 1, XY(336.263, -34.705, 16.586, 0, 0, 180)   ' infeed
+Local 2, XY(337.263, 82.653, 17.086, 0, 0, 180)    ' alignment
+```
+
+On 13/12 we checked again in Robot Manager (Tools and Locals tabs) and the
+controller had exactly these values.
+
 ## Things to check every lab session
 
 - The robot is shared with other groups, and **tools and locals are stored in

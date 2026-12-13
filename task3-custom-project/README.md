@@ -27,7 +27,9 @@ Files:
   - `main1`: I/O test, prints every input that changes (we used it to find
     which input each button is connected to).
 - [`Points.pts`](Points.pts): the points of the project (P20, P21 and P22 are
-  the Task 3 ones, the others are from Task 1/2).
+  the Task 3 ones, the others are from Task 1/2). This file still has the
+  Dec 5 points; the current ones (Dec 13) are in the table in
+  [Cabinet coordinate system](#cabinet-coordinate-system-our-own-local).
 
 For the integration task we turned the robot cell into an arcade **claw
 machine**. The robot is the claw and the vacuum nozzle grabs the prize. The

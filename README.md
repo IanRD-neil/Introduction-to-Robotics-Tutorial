@@ -11,7 +11,7 @@ three tasks:
 | Task | What the robot does | Status | Folder |
 |---|---|---|---|
 | 1 | **Pick and place**: moves tokens and blocks from the infeed to the tray, passing through an alignment station. The base code was given by the course. | Done | [`task1-pick-and-place`](task1-pick-and-place/) |
-| 2 | **Stacking**: builds one tower in the tray, alternating token / block. | Done | [`task2-stacking`](task2-stacking/) |
+| 2 | **Stacking**: builds one tower of 20 parts (10 blocks + 10 tokens, alternating) on the table. Final version: 45.5 s, automatic with the I/O box. | Done | [`task2-stacking`](task2-stacking/) |
 | 3 | **Integration project: Robot Claw Machine**. Our classmates play an arcade claw machine where the robot is the claw (I/O box buttons, buzzer, vacuum switch, 3D-printed cabinet and capsules, remote control). | Done | [`task3-custom-project`](task3-custom-project/) |
 
 ## Demos
@@ -23,7 +23,7 @@ three tasks:
   </tr>
   <tr>
     <td align="center"><img src="media/task1-pick-and-place-run.gif" width="240"></td>
-    <td align="center"><img src="media/task2-stacking-run.gif" width="240"></td>
+    <td align="center"><img src="media/task2-stacking-final-run.gif" width="240"></td>
   </tr>
 </table>
 
@@ -53,7 +53,8 @@ coordinate system for each fixture. That is explained in
 │   └── Points.pts                <- the 7 points we taught
 ├── task2-stacking/
 │   ├── README.md                 <- how the stacking program works and how we tested it
-│   └── Main.prg                  <- SPEL+ program (uses the same points as Task 1)
+│   ├── Main.prg                  <- SPEL+ program (final version v5.2, 13/12)
+│   └── Points.pts                <- points of Task 2 (infeed, Retract_Safe, Stack_Base)
 ├── task3-custom-project/
 │   ├── README.md                 <- how the claw machine works, I/O and remote control
 │   ├── Main.prg                  <- SPEL+ program (game + I/O test)
@@ -65,8 +66,8 @@ coordinate system for each fixture. That is explained in
 
 1. In Epson RC+, open (or copy) the project and replace the content of `Main.prg`
    with the file from the task folder.
-2. Check that the points in `Points.pts` exist in the project (Task 2 uses the
-   same points as Task 1, it does not need new ones).
+2. Copy the `Points.pts` of the task folder into the project (Task 2 has its
+   own points since 08/12, with `Stack_Base` for the tower since 13/12).
 3. Check that **Tool 1** and the **locals** are still the ones of our group
    (they are stored in the controller, and other groups use the same robot).
 4. **Project > Build**, then **Run > Run Window > Start**, always at low speed
@@ -84,4 +85,6 @@ coordinate system for each fixture. That is explained in
 | Nov 24-30, 2026 | Task 3 program (first versions) and CAD of the cabinet and capsules. Fixed our Tool 1 / locals after another group changed them. |
 | Dec 5, 2026 | Task 3: cabinet printed and screwed to the table, points taught, I/O box re-wired (buzzer on output 12) and the claw machine working with vacuum. Played it fully automatic with the I/O box (Remote I/O + Auto). |
 | Dec 5, 2026 (night) | Task 3 finished: vacuum pressure switch set by hand and used to detect real wins, printed capsules as prizes, final test of everything in automatic mode. |
-| Next | Wiring diagram (PDF) and video. |
+| Dec 8, 2026 | Task 2 changed for the exam: 10 + 10 parts, the tower starts with a block, new infeed and tray points. |
+| Dec 13, 2026 | Task 2 final version: tower on the table (`Stack_Base`), measured part heights, release fix, smooth `Jump3` arch moves, automatic with the I/O box. From 65 s to 45.5 s for 20 parts; 8 of 10 test runs built the full tower. |
+| Next | Find out why 2 of the 10 Task 2 runs missed parts. Wiring diagram (PDF) and video of Task 3. |

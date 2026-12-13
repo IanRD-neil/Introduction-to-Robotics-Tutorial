@@ -1,14 +1,14 @@
-ENVT0100,LM:2026/12/08 03:01:18:612,DS:0000001721,CS:00274,MA:08-F9-7E-F5-14-63,EI:           
+ENVT0100,LM:2026/12/13 07:59:22:580,DS:0000001931,CS:11127,MA:08-F9-7E-F5-14-63,EI:           
 sVersion="1.0.0"
 nDisplayMode=4
-nNumberOfPoints=7
+nNumberOfPoints=8
 Point1 {
 	nNumber=1
 	sLabel="Infeed_Token"
 	sDescription="Pick and Place"
-	rX=18.577
-	rY=12.415
-	rZ=-0.965
+	rX=24.764
+	rY=9.121
+	rZ=-0.455
 	rU=0
 	rV=0
 	rW=0
@@ -24,9 +24,9 @@ Point2 {
 	nNumber=2
 	sLabel="Infeed_Block"
 	sDescription="Pick and Place"
-	rX=23.221
-	rY=37.02
-	rZ=-0.777
+	rX=29.339
+	rY=34.175
+	rZ=-0.203
 	rU=0
 	rV=0
 	rW=0
@@ -42,9 +42,9 @@ Point3 {
 	nNumber=3
 	sLabel="Align_Token"
 	sDescription="Pick and place"
-	rX=24.836
-	rY=9.062
-	rZ=-3.764
+	rX=24.477
+	rY=-107.018
+	rZ=-1.997
 	rU=0
 	rV=0
 	rW=0
@@ -60,9 +60,9 @@ Point4 {
 	nNumber=4
 	sLabel="Align_Block"
 	sDescription="Pick and Place"
-	rX=30.563
-	rY=32.307
-	rZ=-3.264
+	rX=23.004
+	rY=38.686
+	rZ=1.965
 	rU=0
 	rV=0
 	rW=0
@@ -78,9 +78,9 @@ Point5 {
 	nNumber=5
 	sLabel="Tray_Token"
 	sDescription="Pick and Place"
-	rX=13.108
-	rY=81.791
-	rZ=-2.359
+	rX=18.975
+	rY=80.091
+	rZ=-1.538
 	rU=0
 	rV=0
 	rW=0
@@ -96,9 +96,9 @@ Point6 {
 	nNumber=6
 	sLabel="Tray_Block"
 	sDescription="Pick and Place"
-	rX=43.659
-	rY=81.931
-	rZ=-2.442
+	rX=48.381
+	rY=80.259
+	rZ=-1.416
 	rU=0
 	rV=0
 	rW=0
@@ -121,6 +121,24 @@ Point7 {
 	rV=0
 	rW=0
 	nLocal=1
+	nHand=1
+	nElbow=1
+	nWrist=1
+	nJ4Flag=0
+	nJ6Flag=0
+	bSimVisible=False
+}
+Point8 {
+	nNumber=8
+	sLabel="Stack_Base"
+	sDescription=""
+	rX=28.973
+	rY=68.467
+	rZ=3.761
+	rU=0
+	rV=0
+	rW=0
+	nLocal=2
 	nHand=1
 	nElbow=1
 	nWrist=1

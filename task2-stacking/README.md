@@ -1,5 +1,19 @@
 # Task 2 - Stacking
 
+> **Final version (13/12, for the exam):** 10 blocks + 10 tokens, the tower is
+> built on the table next to the alignment station (`Stack_Base`, Local 2),
+> every trip is one smooth `Jump3` arch move, and a full tower takes
+> **45.5 s**. It runs automatic with the I/O box (blue button = start, red =
+> stop). See [Update 13/12](#update-1312-final-version-for-the-exam) at the
+> end. The sections in between explain the first versions (Nov 21 and Dec 8).
+
+<table>
+  <tr>
+    <td align="center"><img src="../media/task2-stacking-final-run.gif" width="240"><br><sub>Final run, 20 parts in 45.5 s (GIF sped up 4x)</sub></td>
+    <td align="center"><img src="../media/task2-final-tower.jpg" width="240"><br><sub>The finished tower: block / token alternating, 20 levels</sub></td>
+  </tr>
+</table>
+
 ## Goal
 
 Take all the parts from the two stacks in the infeed (tokens and blocks) and
@@ -196,6 +210,141 @@ points were saved in Local 3 by mistake, then we moved them back to Local 1
 | Infeed_Block | 1 | 23.221 | 37.02 | -0.777 |
 | Tray_Token | 3 | 13.108 | 81.791 | -2.359 |
 | Tray_Block | 3 | 43.659 | 81.931 | -2.442 |
+
+## Update 13/12: final version for the exam
+
+On 13/12 we spent the whole afternoon in the lab making Task 2 reliable and
+fast, because in the exam the tower is timed. Our goal was less than 55 s for
+the 20 parts, without the tower falling. We filmed every test with a phone and
+looked at the videos frame by frame to see what went wrong. The program went
+from v4 to v5.2 that day. The final program is [`Main.prg`](Main.prg) and the
+points are in [`Points.pts`](Points.pts).
+
+### Where the tower is now
+
+The tower is not in the tray pocket anymore. It is built directly on the table,
+next to the alignment station, on a new point **`Stack_Base` (P8, Local 2)**.
+It is closer to the infeed, so every trip is shorter, and it doesn't depend on
+the tray that is changed in the exam. The program sets Tool 1, Local 1 and
+Local 2 by code at the start (Local 3 is not used anymore).
+
+The tower starts with a block, then token, block, token... (20 levels).
+
+### Problems we found and how we fixed them
+
+| # | What we saw in the test | Cause | Fix |
+|---|---|---|---|
+| 1 | The nozzle pushed the stack in the infeed and sometimes knocked a part off | `PartH` was 6.0 mm, but the real parts are a bit thicker, so the error grew with every level | Measured the full stack with Jog (top part touching): token 6.646 mm, block 6.592 mm per level (`PartHTok`, `PartHBlk`) |
+| 2 | One pick failed (the 2nd token was not picked) | The nozzle stopped 0.5 mm above the part | `PickGap = 0` (just touching) and wait 0.3 s on the part so the vacuum seals |
+| 3 | A token stayed stuck on the nozzle after the release and flew off when the robot left | Vacuum takes time to go away after `Off 8`, and the robot went up 40 mm fast | New function `ReleaseOnTower`: vacuum off, wait (0.4 s tokens, 0.25 s blocks), wait until the vacuum switch (input 16) says there is no vacuum, then go up with a soft acceleration |
+| 4 | The parts were released too high on the top levels (about 17 mm at level 19) | On the infeed pins one level is 6.6 mm, but in the free tower one level is only about 6.07 mm. The program was using the pin value | Separate height for the tower: `StackHTok = StackHBlk = 6.15` (a bit higher on purpose, so it never pushes the tower). The infeed keeps the pin values |
+| 5 | The table shook and the blocks turned on the nozzle | Accelerations too high (Accel 50, AccelS 5000) and the robot stopped and started again about 6 times per part | Softer accelerations and the `Jump3` arch motion (next section) |
+| 6 | Too slow (65 s) | Many stops, long waits, slow zones | See the speed changes below |
+
+### Smooth motion with Jump3 (arch)
+
+Before, every part had about 6 separate moves (`Go` above, `Move` down fast,
+`Move` down slow, `Move` up slow, `Move` up, `Go` to the tower...). The robot
+stopped at every corner and accelerated again, and that is what made the table
+shake.
+
+Now every trip is **one `Jump3` command**: it goes up, across and down in one
+smooth curve. With the `Arch` table the corners are rounded only near the top,
+so near the parts the nozzle still goes straight up and straight down (it
+doesn't hit the pins or the tower):
+
+```
+Arch 1, 45, 20     ' infeed -> tower: up 45 mm before going across, last 20 mm straight down
+Arch 2, 20, 45     ' tower -> infeed: up 20 mm before going across, last 45 mm straight down
+
+Jump3 Infeed_Token +X(-1) -Z(gPickZ + DepTok), Stack_Base :U(PlaceU) -Z(zUp + ApproachH), Stack_Base :U(PlaceU) -Z(zUp) C1
+```
+
+The robot only stops where it really has to: on the part (pick) and on the
+tower (release). Other details:
+
+- The vacuum turns on **during** the trip back to the infeed, with parallel
+  processing: `Jump3 ... C2 !D10; On 8!` (at 10% of the trip, when the nozzle
+  is already away from the part that was just released).
+- `AccelS` has separate values for going up (depart) and going down
+  (approach). With a part on the nozzle we use soft values (start 1200, landing
+  1500 mm/s²). On the way back the nozzle is empty, so there we can use 3000.
+- `UseArch = False` goes back to the old step-by-step moves, in case `Jump3`
+  gives problems.
+
+### Speed changes and test results
+
+We changed only a few things each time and tested on the robot:
+
+| Version | Main change | Time for 20 parts |
+|---|---|---|
+| v4.8 | Release fix (problem 3), separate step-by-step moves | ~65 s |
+| v5.0 | `Jump3` arch moves, no slow zones | 54.5 s |
+| v5.1 | Shorter release for blocks, lower approach above the tower (40 -> 25 mm), `PtpSpeed` 80 | 50.7 s |
+| v5.2 | Faster only on the way back with the empty nozzle, pick wait 0.25 s, `PtpSpeed` 90 | **45.5 s** |
+
+Things we decided **not** to make faster, because they are what keeps it
+reliable: the PTP accelerations (35/25, higher makes the table shake), the
+release time of the tokens (they stick a bit), and the height the robot goes
+up from the infeed (the guide pins are tall).
+
+**Final test with v5.2: 10 runs in a row.** 8 runs built the full tower
+(20/20). In one run the tower had 19/20 parts and in another one 17/20. The
+time was 45.5 s (stopwatch). We still have to find out what happened in those
+two runs before the exam.
+
+### Final settings (v5.2)
+
+| Variable | Value | Meaning |
+|---|---|---|
+| `NTokens`, `NBlocks` | 10, 10 | Parts in each infeed stack |
+| `PartHTok`, `PartHBlk` | 6.646, 6.592 mm | One level on the infeed pins (measured) |
+| `StackHTok`, `StackHBlk` | 6.15 mm | One level in the free tower |
+| `PickGap`, `PlaceGap` | 0, 1.0 mm | Touch the part when picking, release 1 mm above the tower |
+| `PickWait` | 0.25 s | Time on the part so the vacuum seals |
+| `PlaceRelWait`, `BlkRelWait` | 0.4 s, 0.25 s | Wait after vacuum off on the tower (tokens, blocks) |
+| `ApproachH`, `PickClear` | 25 mm, 50 mm | Straight part of the move above the tower / above the infeed |
+| `DepTok`, `DepBlk` | 50 mm, 60 mm | How high it goes after a pick |
+| `PtpSpeed`, `PtpAccel`, `PtpDecel` | 90, 35, 25 | PTP part of the trip |
+| `UseArch` | True | `Jump3` arch moves (False = old moves) |
+| `VacIn` | -1 | The pressure switch is not used to check the pick (it didn't always see the tokens) |
+| `RelIn` | 16 | The pressure switch is only used to wait for the release |
+
+### Running it with the I/O box (Remote I/O)
+
+For the exam the program runs automatic, without the PC:
+
+- **Setup > Controller > Configuration:** Control Device = **Remote I/O**.
+- **Remote Control > Inputs:** Start = input 3 (**blue button**), Stop =
+  input 0 (**red button**, it latches).
+- **Setup > Preferences > Startup:** Start Mode = **Auto**.
+- To edit and build, connect with USB in **Program mode**. To run: disconnect,
+  release the red button and press the blue one.
+- The red button stops everything at once. If the vacuum stays on, we turn it
+  off with `Off 8` in the Command Window.
+- When we leave the lab we set the Control Device back to **PC** (other groups
+  use the robot).
+
+### Points (13/12)
+
+| # | Point | Local | X | Y | Z | U |
+|---|---|---|---|---|---|---|
+| 1 | Infeed_Token | 1 | 24.764 | 9.121 | -0.455 | 0 |
+| 2 | Infeed_Block | 1 | 29.339 | 34.175 | -0.203 | 0 |
+| 7 | Retract_Safe | 1 | -58.590 | -32.654 | -102.245 | -90 |
+| 8 | Stack_Base | 2 | 28.973 | 68.467 | 3.761 | 0 |
+
+`Infeed_Token` and `Infeed_Block` are taught with the nozzle touching the top
+of the **bottom** part of the stack. `Stack_Base` is taught with the nozzle
+touching the top of a block lying on the table. All points with Tool 1.
+
+### Checklist before the exam run
+
+- [ ] Lab air open (no air = no vacuum)
+- [ ] Exactly 10 blocks and 10 tokens in the infeed (the program doesn't detect a missing part)
+- [ ] Nothing on the table where the tower goes
+- [ ] `1.obj` newer than `1.prg` (project built)
+- [ ] Control Device = Remote I/O, red button released
 
 ## Notes
 

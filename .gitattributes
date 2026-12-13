@@ -5,3 +5,7 @@
 *.prg text eol=crlf
 # Point files carry a size/checksum header, store them byte-for-byte
 *.pts -text
+
+# CAD files
+*.stl binary
+*.step -text

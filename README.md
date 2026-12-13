@@ -58,7 +58,9 @@ coordinate system for each fixture. That is explained in
 ├── task3-custom-project/
 │   ├── README.md                 <- how the claw machine works, I/O and remote control
 │   ├── Main.prg                  <- SPEL+ program (game + I/O test)
-│   └── Points.pts                <- points of the project (P20-P22 for Task 3)
+│   ├── Points.pts                <- points of the project (P20-P22 for Task 3)
+│   ├── wiring/                   <- wiring diagram (PDF), I/O pin table, photos of the panel
+│   └── cad/                      <- 3D-printed cabinet and capsules (STL, STEP, CadQuery code)
 └── media/                        <- GIFs and photos of the runs
 ```
 
@@ -87,4 +89,5 @@ coordinate system for each fixture. That is explained in
 | Dec 5, 2026 (night) | Task 3 finished: vacuum pressure switch set by hand and used to detect real wins, printed capsules as prizes, final test of everything in automatic mode. |
 | Dec 8, 2026 | Task 2 changed for the exam: 10 + 10 parts, the tower starts with a block, new infeed and tray points. |
 | Dec 13, 2026 | Task 2 final version: tower on the table (`Stack_Base`), measured part heights, release fix, smooth `Jump3` arch moves, automatic with the I/O box. From 65 s to 45.5 s for 20 parts; 8 of 10 test runs built the full tower. Task 3: cabinet moved a little, taught the two reference marks again and played it again. |
-| Next | Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"). HMI. Wiring diagram (PDF) and video of Task 3. |
+| Dec 13, 2026 (later) | Task 3 documentation: wiring diagram (PDF) with the pin table of the I/O board, photos of the panel, and all the CAD files (STL + STEP + code). |
+| Next | Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"). HMI. Video of Task 3. |

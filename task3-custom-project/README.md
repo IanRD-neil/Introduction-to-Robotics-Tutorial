@@ -30,6 +30,10 @@ Files:
   the Task 3 ones, the others are from Task 1/2). This file still has the
   Dec 5 points; the current ones (Dec 13) are in the table in
   [Cabinet coordinate system](#cabinet-coordinate-system-our-own-local).
+- [`wiring/`](wiring/): **wiring diagram (PDF)**, pin table of the I/O board
+  and photos of the panel.
+- [`cad/`](cad/): **3D-printed parts** (cabinet, play floor, capsules) as STL
+  and STEP, plus the CadQuery code we made them with.
 
 For the integration task we turned the robot cell into an arcade **claw
 machine**. The robot is the claw and the vacuum nozzle grabs the prize. The
@@ -187,15 +191,17 @@ display how much vacuum it gets now and maybe change P_1 / P_2 again.
 
 | Signal | I/O | Board pin |
 |---|---|---|
-| Red / orange / green / blue / white buttons | Input 0 / 1 / 2 / 3 / 4 | (already wired) |
-| Vacuum switch OUT1 (prize held) | Input 16 | |
-| Vacuum | Output 8 | |
+| Red / orange / green / blue / white buttons | Input 0 / 1 / 2 / 3 / 4 | 2 / 3 / 4 / 5 / 6 (common on pin 1) |
+| Vacuum switch OUT1 (prize held) | Input 16 | 35 |
+| Vacuum | Output 8 | 29 |
 | Buzzer (yellow cable) | Output 12 | pin 44 |
 | I/O box power: brown (+24 V), black (0 V) | free +V and -V terminals of the 24 V supply | |
 
 Careful: the numbers printed on the green terminal board are the **pins of the
 50-pin connector**, not the I/O numbers. We first put the buzzer on pin 7 and
 it beeped all the time, because pin 7 is Input 5. Output 12 is pin 44.
+
+Full pin table, wiring diagram and photos: [`wiring/`](wiring/README.md).
 
 ## Remote control (play without the PC)
 
@@ -250,6 +256,7 @@ first) and doesn't cut the program.
 - [x] Play with the I/O box only (Remote I/O + Auto)
 - [x] Vacuum pressure switch, so the program really knows if it caught the prize
 - [x] Printed capsules as prizes
-- [ ] Wiring diagram (PDF), video + final documentation
+- [x] Wiring diagram (PDF) and CAD files in the repo (Dec 13)
+- [ ] Video + final documentation
 - [ ] Check the vacuum switch thresholds again (one wrong "Missed" on Dec 13)
 - [ ] Optional: automatic refill from the infeed, HMI screen

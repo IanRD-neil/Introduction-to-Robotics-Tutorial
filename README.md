@@ -25,9 +25,18 @@ three tasks:
     <td align="center"><img src="media/task1-pick-and-place-run.gif" width="240"></td>
     <td align="center"><img src="media/task2-stacking-final-run.gif" width="240"></td>
   </tr>
+  <tr>
+    <td align="center"><b>Task 2 from the HMI</b></td>
+    <td align="center"><b>Task 2 in the RC+ simulator (test)</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="media/hmi-task2-run.gif" width="240"></td>
+    <td align="center"><img src="media/task2-simulation-test.gif" width="240"></td>
+  </tr>
 </table>
 
-<sub>Both GIFs are sped up 4x.</sub>
+<sub>The robot GIFs are sped up 4x, the simulation 2x. The full videos are in
+[`media/`](media/) (`hmi-task2-run.mp4`, `task2-simulation-test.mp4`).</sub>
 
 ## The robot cell
 
@@ -67,7 +76,7 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 │   └── cad/                      <- 3D-printed cabinet and capsules (STL, STEP, CadQuery code)
 ├── hmi/
 │   └── README.md                 <- Weintek HMI: settings, one project with the 3 tasks, problems we solved
-└── media/                        <- GIFs and photos of the runs
+└── media/                        <- GIFs, photos and videos of the runs (HMI, simulation)
 ```
 
 ## How to run the programs

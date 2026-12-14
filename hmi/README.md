@@ -11,6 +11,24 @@ settings). We tested it together.
 or 3 and start them, and PAUSE / CONTINUE / STOP / RESET all work. We still have
 to check the precision of each task when it runs from the HMI.
 
+## Video: Task 2 started from the HMI (13/12)
+
+<table>
+  <tr>
+    <td align="center"><img src="../media/hmi-main-screen.jpg" width="260"></td>
+    <td align="center"><img src="../media/hmi-task2-run.gif" width="300"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Main page of the HMI (Robot 2)</sub></td>
+    <td align="center"><sub>Task 2 running from the HMI (GIF sped up 4x)</sub></td>
+  </tr>
+</table>
+
+Full video (1 min, normal speed): [`media/hmi-task2-run.mp4`](../media/hmi-task2-run.mp4).
+This was one of the first tests after the HMI worked, so it's not the final
+run. In the video we select the task and press START on the touch screen, and
+the robot builds the tower without using RC+ at all.
+
 ## Hardware and software
 
 | Item | What we used |

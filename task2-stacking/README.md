@@ -346,6 +346,18 @@ touching the top of a block lying on the table. All points with Tool 1.
 - [ ] `1.obj` newer than `1.prg` (project built)
 - [ ] Control Device = Remote I/O, red button released
 
+## Simulation test (14/12)
+
+<img src="../media/task2-simulation-test.gif" width="360">
+
+<sub>GIF sped up 2x. Full video (48 s): [`media/task2-simulation-test.mp4`](../media/task2-simulation-test.mp4)</sub>
+
+We also started to test the stacking in the simulator of Epson RC+, so we
+can check the moves and the heights of the tower without using the real robot
+(the lab robot is shared with other groups). In the video the robot builds the
+tower by alternating the two kinds of parts. **This is only a test, not the
+final simulation**, we will upload the final one when it's ready.
+
 ## Notes
 
 - Speed limits of the C3 (from the manipulator manual): `Speed` goes up to 100

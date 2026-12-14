@@ -10,6 +10,10 @@ we found which pin is which I/O.
 
 ![Wiring diagram](task3-wiring-diagram.png)
 
+For the wiring of the whole cell (all the valves and sensors, 24 V, network
+and HMI), drawn in the style of the lab sheet, see
+[`docs/wiring/`](../../docs/wiring/README.md).
+
 ## How the I/O gets to the controller
 
 The RC180 controller has one 50-pin standard I/O connector (24 inputs, 16

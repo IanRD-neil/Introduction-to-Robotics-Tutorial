@@ -48,6 +48,8 @@ three tasks:
 Before writing any code we had to calibrate the tool (TCP) and define a local
 coordinate system for each fixture. That is explained in
 [`docs/workcell-setup.md`](docs/workcell-setup.md), and both tasks depend on it.
+The wiring of the whole cell (I/O, valves, sensors, 24 V, network) is in
+[`docs/wiring/`](docs/wiring/README.md).
 
 For the exam the three tasks are also run from a **touch screen (HMI)**:
 Weintek MT8072iP connected to the controller by Ethernet. How we set it up and
@@ -59,7 +61,8 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 .
 ├── README.md                     <- you are here
 ├── docs/
-│   └── workcell-setup.md         <- cell layout, TCP calibration, local coordinates
+│   ├── workcell-setup.md         <- cell layout, TCP calibration, local coordinates
+│   └── wiring/                   <- wiring diagram of the whole cell (Robot 2), lab sheet style
 ├── task1-pick-and-place/
 │   ├── README.md                 <- how the Task 1 program works
 │   ├── Main.prg                  <- SPEL+ program (Epson RC+)

@@ -137,6 +137,36 @@ Local 2, XY(337.263, 82.653, 17.086, 0, 0, 180)    ' alignment
 On 13/12 we checked again in Robot Manager (Tools and Locals tabs) and the
 controller had exactly these values.
 
+### Update 14/12: rotated tray for Task 1
+
+For the exam the tray can be moved and rotated. On 14/12 the tray was put in a
+new position, and Task 1 got new locals and points (see the
+[Task 1 README](../task1-pick-and-place/README.md#update-1412-rotated-tray)).
+These are the values the controller had (photos of Robot Manager):
+
+| | X | Y | Z | U | V | W |
+|---|---|---|---|---|---|---|
+| Tool 1 (vacuum nozzle) | -0.762 | -2.677 | 74.499 | 0 | 0 | 0 |
+| Local 1 (infeed) | 336.263 | -34.605 | 16.586 | 0 | 0 | 180 |
+| Local 2 (alignment, Task 1) | 341.187 | 86.970 | 20.107 | 0 | 0 | 180 |
+| Local 3 (tray, rotated) | 544.298 | 145.154 | 29.520 | -126.027 | 0 | 180 |
+
+Tool 2 (0.250, -0.536, 97.847, W 180) is from another group, we don't use it.
+
+Things to keep in mind:
+- Local 3 now has U = -126.027. The points in the tray are still written
+  relative to the tray, so the robot turns them by itself (the nozzle also turns
+  with the local, that's how the block enters the rotated pocket).
+- **Task 2 overwrites Local 1 and Local 2** with the values of 13/12 (Local 2 =
+  337.263, 82.653, 17.086). Local 1 only changes 0.1 mm in Y, but the alignment
+  points of Task 1 are taught in the new Local 2, so after running Task 2 we set
+  it back before Task 1:
+
+  ```
+  Local 2, XY(341.187, 86.970, 20.107, 0, 0, 180)
+  ```
+- Task 2 doesn't use Local 3, so the rotated tray doesn't affect it.
+
 ## Things to check every lab session
 
 - The robot is shared with other groups, and **tools and locals are stored in

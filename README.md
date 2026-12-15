@@ -78,7 +78,7 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 ├── task1-pick-and-place/
 │   ├── README.md                 <- how the Task 1 program works
 │   ├── Main.prg                  <- SPEL+ program (version of 14/12, tray rotated)
-│   └── Points.pts                <- the 7 points we taught
+│   └── Points.pts                <- first points (17/11); the points of 14/12 are in the README
 ├── task2-stacking/
 │   ├── README.md                 <- how the stacking program works and how we tested it
 │   ├── Main.prg                  <- SPEL+ program (final version v5.2, 13/12)
@@ -102,8 +102,9 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 1. In Epson RC+, open (or copy) the project and replace the content of `Main.prg`
    with the file from the task folder.
 2. Copy the `Points.pts` of the task folder into the project (Task 2 has its
-   own points since 08/12, with `Stack_Base` for the tower since 13/12). Task 1
-   has new points since 14/12 (tray rotated).
+   own points since 08/12, with `Stack_Base` for the tower since 13/12). For
+   Task 1 the points of 14/12 (tray rotated) are only in the table of its
+   README, so they have to be taught or typed in Robot Manager.
 3. Check that **Tool 1** and the **locals** are still the ones of our group
    (they are stored in the controller, and other groups use the same robot).
    Task 2 sets its Local 2 by code, so before Task 1 we put Local 2 back

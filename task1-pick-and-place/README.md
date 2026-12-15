@@ -19,7 +19,11 @@ adapted it to our own cell, mainly by teaching the 7 points on our fixtures
 
 Files:
 - [`Main.prg`](Main.prg): the SPEL+ program we run on the robot (version of 14/12).
-- [`Points.pts`](Points.pts): the points we taught (RC+ point file).
+- [`Points.pts`](Points.pts): RC+ point file of the first points (17/11). We
+  don't have the point file of 14/12, so the current points are in the
+  [table below](#taught-points) (copied from Robot Manager). Like in Task 3, we
+  keep the original file because `.pts` files have a checksum and can't be
+  edited by hand.
 
 ## Result on the real robot
 
@@ -46,7 +50,7 @@ All the points were taught with **Tool 1** (the vacuum nozzle). Coordinates are
 in mm and each point is stored in the local of its fixture. V = W = 0 in all of
 them.
 
-**Points of 14/12 (current, tray rotated):**
+**Points of 14/12 (current, tray rotated, from Robot Manager):**
 
 | # | Point | Local | X | Y | Z | U | What it is |
 |---|---|---|---|---|---|---|---|
@@ -70,7 +74,7 @@ Locals for these points (Robot Manager, 14/12):
 doesn't change anything there.
 
 <details>
-<summary>First points (17/11, tray in the old position)</summary>
+<summary>First points (17/11, tray in the old position, the ones in <code>Points.pts</code>)</summary>
 
 | # | Point | Local | X | Y | Z | U |
 |---|---|---|---|---|---|---|

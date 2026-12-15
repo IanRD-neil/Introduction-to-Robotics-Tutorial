@@ -41,7 +41,8 @@ Local 2 above, so after running Task 2 we have to set Local 2 back before Task 1
 One project per task, with exactly the same program and points as the real robot:
 
 - Task 1: the version of 14/12, with the tray in the new position (rotated).
-  Program and points in [`task1-pick-and-place`](../task1-pick-and-place/).
+  Program in [`task1-pick-and-place`](../task1-pick-and-place/), points in the
+  [table of its README](../task1-pick-and-place/README.md#taught-points).
 - Task 2: the final version v5.2. Program and points in
   [`task2-stacking`](../task2-stacking/).
 

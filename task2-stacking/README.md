@@ -346,17 +346,22 @@ touching the top of a block lying on the table. All points with Tool 1.
 - [ ] `1.obj` newer than `1.prg` (project built)
 - [ ] Control Device = Remote I/O, red button released
 
-## Simulation test (14/12)
+## Simulation (14/12)
 
-<img src="../media/task2-simulation-test.gif" width="360">
+Final simulation of v5.2 in the simulator of Epson RC+ (virtual controller,
+same program and points as the real robot): **48.2 s** for the 20 parts, on the
+real robot it takes about 45.5 s.
 
-<sub>GIF sped up 2x. Full video (48 s): [`media/task2-simulation-test.mp4`](../media/task2-simulation-test.mp4)</sub>
+<img src="../media/task2-stacking-simulation.gif" width="480">
 
-We also started to test the stacking in the simulator of Epson RC+, so we
-can check the moves and the heights of the tower without using the real robot
-(the lab robot is shared with other groups). In the video the robot builds the
-tower by alternating the two kinds of parts. **This is only a test, not the
-final simulation**, we will upload the final one when it's ready.
+<sub>GIF sped up 4x. Full video: [`media/task2-stacking-simulation.mp4`](../media/task2-stacking-simulation.mp4).
+How we set up the virtual controller, the layout and the end effector:
+[`simulation/README.md`](../simulation/README.md).</sub>
+
+In the simulator the parts don't move (RC+ 5.4 can't attach objects to the
+tool), so the stacks stay full and the robot goes "through" them, but the path
+and the times are the real ones. Our first test of the simulation is still in
+[`media/task2-simulation-test.mp4`](../media/task2-simulation-test.mp4).
 
 ## Notes
 

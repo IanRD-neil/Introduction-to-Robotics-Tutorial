@@ -10,7 +10,7 @@ three tasks:
 
 | Task | What the robot does | Status | Folder |
 |---|---|---|---|
-| 1 | **Pick and place**: moves tokens and blocks from the infeed to the tray, passing through an alignment station. The base code was given by the course. | Done | [`task1-pick-and-place`](task1-pick-and-place/) |
+| 1 | **Pick and place**: moves tokens and blocks from the infeed to the tray, passing through an alignment station. The base code was given by the course. Version of 14/12 with the tray rotated. | Done | [`task1-pick-and-place`](task1-pick-and-place/) |
 | 2 | **Stacking**: builds one tower of 20 parts (10 blocks + 10 tokens, alternating) on the table. Final version: 45.5 s, automatic with the I/O box. | Done | [`task2-stacking`](task2-stacking/) |
 | 3 | **Integration project: Robot Claw Machine**. Our classmates play an arcade claw machine where the robot is the claw (I/O box buttons, buzzer, vacuum switch, 3D-printed cabinet and capsules, remote control). | Done | [`task3-custom-project`](task3-custom-project/) |
 
@@ -26,17 +26,25 @@ three tasks:
     <td align="center"><img src="media/task2-stacking-final-run.gif" width="240"></td>
   </tr>
   <tr>
-    <td align="center"><b>Task 2 from the HMI</b></td>
-    <td align="center"><b>Task 2 in the RC+ simulator (test)</b></td>
+    <td align="center"><b>Task 1 in the RC+ simulator (14/12)</b></td>
+    <td align="center"><b>Task 2 in the RC+ simulator (v5.2)</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="media/hmi-task2-run.gif" width="240"></td>
-    <td align="center"><img src="media/task2-simulation-test.gif" width="240"></td>
+    <td align="center"><img src="media/task1-pick-and-place-simulation.gif" width="240"></td>
+    <td align="center"><img src="media/task2-stacking-simulation.gif" width="240"></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><b>Task 2 from the HMI</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="media/hmi-task2-run.gif" width="240"></td>
   </tr>
 </table>
 
-<sub>The robot GIFs are sped up 4x, the simulation 2x. The full videos are in
-[`media/`](media/) (`hmi-task2-run.mp4`, `task2-simulation-test.mp4`).</sub>
+<sub>All GIFs are sped up 4x. The full videos are in [`media/`](media/)
+(`hmi-task2-run.mp4`, `task1-pick-and-place-simulation.mp4`,
+`task2-stacking-simulation.mp4`). How we made the simulation is in
+[`simulation/`](simulation/README.md).</sub>
 
 ## The robot cell
 
@@ -50,6 +58,10 @@ coordinate system for each fixture. That is explained in
 [`docs/workcell-setup.md`](docs/workcell-setup.md), and both tasks depend on it.
 The wiring of the whole cell (I/O, valves, sensors, 24 V, network) is in
 [`docs/wiring/`](docs/wiring/README.md).
+
+We also ran Task 1 and Task 2 in the **RC+ simulator**, in a virtual
+controller with our tool, locals, points and a model of our end effector:
+[`simulation/README.md`](simulation/README.md).
 
 For the exam the three tasks are also run from a **touch screen (HMI)**:
 Weintek MT8072iP connected to the controller by Ethernet. How we set it up and
@@ -65,7 +77,7 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 │   └── wiring/                   <- wiring diagram of the whole cell (Robot 2), lab sheet style
 ├── task1-pick-and-place/
 │   ├── README.md                 <- how the Task 1 program works
-│   ├── Main.prg                  <- SPEL+ program (Epson RC+)
+│   ├── Main.prg                  <- SPEL+ program (version of 14/12, tray rotated)
 │   └── Points.pts                <- the 7 points we taught
 ├── task2-stacking/
 │   ├── README.md                 <- how the stacking program works and how we tested it
@@ -77,6 +89,9 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 │   ├── Points.pts                <- points of the project (P20-P22 for Task 3)
 │   ├── wiring/                   <- wiring diagram (PDF), I/O pin table, photos of the panel
 │   └── cad/                      <- 3D-printed cabinet and capsules (STL, STEP, CadQuery code)
+├── simulation/
+│   ├── README.md                 <- Task 1 and Task 2 in the RC+ simulator (virtual controller, layout, times)
+│   └── cad/                      <- model of our vacuum end effector (STEP, VRML, CadQuery code)
 ├── hmi/
 │   └── README.md                 <- Weintek HMI: settings, one project with the 3 tasks, problems we solved
 └── media/                        <- GIFs, photos and videos of the runs (HMI, simulation)
@@ -87,9 +102,12 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 1. In Epson RC+, open (or copy) the project and replace the content of `Main.prg`
    with the file from the task folder.
 2. Copy the `Points.pts` of the task folder into the project (Task 2 has its
-   own points since 08/12, with `Stack_Base` for the tower since 13/12).
+   own points since 08/12, with `Stack_Base` for the tower since 13/12). Task 1
+   has new points since 14/12 (tray rotated).
 3. Check that **Tool 1** and the **locals** are still the ones of our group
    (they are stored in the controller, and other groups use the same robot).
+   Task 2 sets its Local 2 by code, so before Task 1 we put Local 2 back
+   ([values](docs/workcell-setup.md#update-1412-rotated-tray-for-task-1)).
 4. **Project > Build**, then **Run > Run Window > Start**, always at low speed
    first with a hand near the emergency stop.
 
@@ -109,4 +127,5 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 | Dec 13, 2026 | Task 2 final version: tower on the table (`Stack_Base`), measured part heights, release fix, smooth `Jump3` arch moves, automatic with the I/O box. From 65 s to 45.5 s for 20 parts; 8 of 10 test runs built the full tower. Task 3: cabinet moved a little, taught the two reference marks again and played it again. |
 | Dec 13, 2026 (later) | Task 3 documentation: wiring diagram (PDF) with the pin table of the I/O board, photos of the panel, and all the CAD files (STL + STEP + code). |
 | Dec 13, 2026 (night) | HMI working: one RC+ project (`Final_HMI`) with the three tasks, and from the Weintek screen we can log in, choose Task 1/2/3 and START / PAUSE / CONTINUE / STOP / RESET. Found that the Weintek driver reads the RC+ 5 status shifted by one flag and fixed the lamp addresses. Started the Task 3 "joystick" mode for the HMI. |
+| Dec 14, 2026 | Task 1 with the tray in a new position and rotated: new Local 2 and Local 3, all points taught again and the moves of the program adjusted (pockets now along X). Ran Task 1 and Task 2 in the RC+ simulator with a virtual controller, our layout and a CAD model of the end effector. |
 | Next | Check the precision of the tasks when they run from the HMI. Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"), finish the CLAW window of the HMI, video. |

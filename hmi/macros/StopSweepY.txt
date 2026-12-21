@@ -1,0 +1,11 @@
+// StopSweepY - EasyBuilder macro of the STOP up/down button (Task 3)
+// If the claw is in the front/back sweep (MEMIO_WORD 6 = 2): STOP.
+// Then the player presses DROP.
+macro_command main()
+short phase = 0
+bool stp = true
+GetData(phase, "Epson Robot Controller", MEMIO_WORD, 6, 1)
+if phase == 2 then
+    SetData(stp, "Epson Robot Controller", STOP, 0, 1)
+end if
+end macro_command

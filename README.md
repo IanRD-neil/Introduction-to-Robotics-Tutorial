@@ -65,7 +65,9 @@ controller with our tool, locals, points and a model of our end effector:
 
 For the exam the three tasks are also run from a **touch screen (HMI)**:
 Weintek MT8072iP connected to the controller by Ethernet. How we set it up and
-the problems we found are in [`hmi/README.md`](hmi/README.md).
+the problems we found are in [`hmi/README.md`](hmi/README.md). Since Dec 21
+the claw machine of Task 3 is played from the HMI too, with its own screen,
+countdown, EASY / HARD levels, DEMO mode and music on the notebook.
 
 ## Repository structure
 
@@ -93,7 +95,9 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 │   ├── README.md                 <- Task 1 and Task 2 in the RC+ simulator (virtual controller, layout, times)
 │   └── cad/                      <- model of our vacuum end effector (STEP, VRML, CadQuery code)
 ├── hmi/
-│   └── README.md                 <- Weintek HMI: settings, one project with the 3 tasks, problems we solved
+│   ├── README.md                 <- Weintek HMI: settings, the 3 tasks, the claw machine screen, problems we solved
+│   ├── macros/                   <- EasyBuilder macros of the CLAW screen (PLAY, STOP, start task N)
+│   └── music/                    <- claw_music.ps1 + Start_Music.bat (music on the notebook)
 └── media/                        <- GIFs, photos and videos of the runs (HMI, simulation)
 ```
 
@@ -130,4 +134,5 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 | Dec 13, 2026 (night) | HMI working: one RC+ project (`Final_HMI`) with the three tasks, and from the Weintek screen we can log in, choose Task 1/2/3 and START / PAUSE / CONTINUE / STOP / RESET. Found that the Weintek driver reads the RC+ 5 status shifted by one flag and fixed the lamp addresses. Started the Task 3 "joystick" mode for the HMI. |
 | Dec 14, 2026 | Task 1 with the tray in a new position and rotated: new Local 2 and Local 3, all points taught again and the moves of the program adjusted (pockets now along X). Ran Task 1 and Task 2 in the RC+ simulator with a virtual controller, our layout and a CAD model of the end effector. |
 | Dec 21, 2026 | New version (v3) of the cell wiring diagram: as-built wiring of the vacuum, pressure switch, I/O box and HMI, plus the new infrared sensor E18-D80NK on Input 18 (with a HW-316 24 V to 5 V converter). |
-| Next | Check the precision of the tasks when they run from the HMI. Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"), finish the CLAW window of the HMI, video. |
+| Dec 21, 2026 | Task 3 on the HMI: the controller ignores memory writes from the network, so every button of the CLAW screen starts its own short program. Continuous sweeps with two STOP buttons, countdown (EASY 30 s / HARD 20 s), DEMO, RESET SCORE and score on the screen. Music on the notebook (Modbus from the HMI). The vacuum with the printed capsules was not reliable, so WIN / MISS is now decided by an IR sensor in the prize chute (input 18). Cabinet moved, P20-P22 taught again. New cell wiring diagram (v3). |
+| Next | Presentation of Task 3 (Dec 22). Test the IR sensor with many games before. Video. After the exam: Control Device back to PC and Remote Control outputs as they were. |

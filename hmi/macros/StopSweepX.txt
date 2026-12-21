@@ -1,0 +1,15 @@
+// StopSweepX - EasyBuilder macro of the STOP <-> button (Task 3)
+// If the claw is in the left/right sweep (MEMIO_WORD 6 = 1): STOP,
+// wait 0.7 s and START main4 (front/back sweep).
+// No loop on purpose: the first version waited in a loop for "ready",
+// sometimes it never ended and it blocked all the other macros.
+macro_command main()
+short phase = 0, task = 4
+bool stp = true
+GetData(phase, "Epson Robot Controller", MEMIO_WORD, 6, 1)
+if phase == 1 then
+    SetData(stp, "Epson Robot Controller", STOP, 0, 1)
+    DELAY(700)
+    SetData(task, "Epson Robot Controller", START, 0, 1)
+end if
+end macro_command

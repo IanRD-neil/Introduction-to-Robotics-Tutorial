@@ -10,6 +10,15 @@ box, without touching the PC.
 taught RefA (P20) and RefB (P21) again (they changed about 1-2 mm). The program
 didn't need any change, it calculates everything again from the marks.
 
+**Update (Dec 21, 2026): the claw machine is now played from the HMI touch
+screen**, like a real arcade machine: MACHINE ON, PLAY, two STOP buttons,
+EASY / HARD level with a countdown timer, DEMO mode, score, and music on the
+notebook. And **WIN / MISS is now decided by an infrared sensor in the prize
+chute (input 18)**, not by the vacuum pressure switch any more. The HMI part
+(screen, macros, why every button starts a small program) is explained in
+[`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
+The I/O box game still works the same.
+
 <table>
   <tr>
     <td align="center"><img src="../media/task3-cabinet-front.jpg" width="300"></td>
@@ -22,13 +31,15 @@ didn't need any change, it calculates everything again from the marks.
 </table>
 
 Files:
-- [`Main.prg`](Main.prg) (v1.21). It has two programs:
+- [`Main.prg`](Main.prg) (v1.21, the game with the I/O box buttons). It has two programs:
   - `main`: the game.
   - `main1`: I/O test, prints every input that changes (we used it to find
     which input each button is connected to).
+- The final version for the exam (v1.31, HMI + IR sensor) is in the RC+
+  project of the HMI (`Final_HMI`), explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
 - [`Points.pts`](Points.pts): the points of the project (P20, P21 and P22 are
   the Task 3 ones, the others are from Task 1/2). This file still has the
-  Dec 5 points; the current ones (Dec 13) are in the table in
+  Dec 5 points; the current ones (Dec 21) are in the table in
   [Cabinet coordinate system](#cabinet-coordinate-system-our-own-local).
 - [`wiring/`](wiring/): **wiring diagram (PDF)**, pin table of the I/O board
   and photos of the panel.
@@ -94,14 +105,20 @@ marks and the hole at X 72.3 / Y -68.0. HoleDrop (P22) was not taught again,
 it is about 2 mm off the centre of the hole, but the hole is about 55 mm wide
 so it still drops fine.
 
+**Dec 21:** the capsule was falling outside the cabinet. The cabinet had been
+moved about 34 mm, and the first time we taught the new points we saved them
+in `Points.pts` instead of `Task3.pts` (the file that `main3` of the HMI
+project loads). We taught them again in the right file:
+
 | Point | X | Y | Z | U | V | W |
 |---|---|---|---|---|---|---|
-| P20 RefA | 527.731 | 52.796 | 117.871 | 29.429 | 0 | -180 |
-| P21 RefB | 364.901 | -108.520 | 115.937 | 29.429 | 0 | -180 |
-| P22 HoleDrop | 374.377 | 40.463 | 153.852 | 29.429 | 0 | -180 |
+| P20 RefA | 561.727 | 53.581 | 118.139 | 29.429 | 0 | -180 |
+| P21 RefB | 397.568 | -107.540 | 115.804 | 29.429 | 0 | -180 |
+| P22 HoleDrop | 414.439 | 48.987 | 147.175 | 29.429 | 0 | -180 |
 
-(Dec 5 values: P20 525.604 / 52.718 / 117.979, P21 363.656 / -107.912 /
-115.937, P22 the same.)
+(Dec 13 values: P20 527.731 / 52.796 / 117.871, P21 364.901 / -108.520 /
+115.937, P22 374.377 / 40.463 / 153.852. Dec 5 values: P20 525.604 / 52.718 /
+117.979, P21 363.656 / -107.912 / 115.937.)
 
 **If the cabinet is moved:** teach P20 and P21 again with Tool 1 and **Local
 0**, with the nozzle just touching the top of a token (6 mm) on each "+" mark
@@ -166,6 +183,41 @@ Dec 13: in one game it said "Missed" but the claw had the prize. The margin
 between -44 kPa (free) and -50 kPa (ON) is small, so we have to check on the
 display how much vacuum it gets now and maybe change P_1 / P_2 again.
 
+**Dec 21: why we stopped using the pressure switch to decide.** With the
+printed capsules the vacuum was much weaker than with the tokens (about
+-37 kPa holding a capsule, against -51 to -54 with a token), probably because
+the printed top doesn't seal well (air passes between the layers). And the
+vacuum with the free nozzle changed a lot from one session to another (we saw
+from -20 to -57 kPa). We tried several ideas in one day:
+
+| Version | Idea | Result |
+|---|---|---|
+| v1.25 | Also use OUT2 (white wire, input 17) as a "weak grip" level | better, but still wrong sometimes |
+| v1.29 | Relative check: count how many outputs are ON with the free nozzle just before going down, and win if more are ON above the hole | depended on the setting of that day |
+| v1.30 | Win if the grip was seen at the bottom OR above the hole | the free vacuum still changed too much |
+| v1.31 | **IR sensor in the prize chute** | the sensor sees the capsule falling, no thresholds |
+
+### WIN / MISS with the infrared sensor (v1.31)
+
+We got an infrared proximity sensor **E18-D80NK** and put it in the prize
+chute of the cabinet. It works at 5 V, so it is fed by a HW-316 converter
+(24 V to 5 V), and its NPN output goes to **input 18** (pin 37). Wiring:
+[`docs/wiring/`](../docs/wiring/README.md#fig-3---ir-sensor-e18-d80nk-and-hw-316-converter).
+
+How the program uses it (`PrizeDropped`, `PrizeIn = 18`, `PrizeWait = 3.0`):
+
+1. The claw carries the prize over the hole, as before.
+2. Just before releasing, it reads the sensor (its "rest" state).
+3. It turns the vacuum off and waits up to 3 s for the sensor to **change**.
+   Changed = the capsule fell through the chute = **YOU WIN**. No change in
+   3 s = **Missed**.
+
+Because it waits for a change, it works with a NO or an NC sensor. `Wait
+Sw(18) = ...` checks the input all the time, so even the short pulse of a
+falling capsule is seen. The pressure switch is still read, but now it only
+prints a message in the Run Window. If the capsule takes more than 3 s to
+reach the sensor, `PrizeWait` has to be bigger.
+
 ### Safety
 
 - **Safe start:** the first move is always straight up, then over to the hole
@@ -193,6 +245,8 @@ display how much vacuum it gets now and maybe change P_1 / P_2 again.
 |---|---|---|
 | Red / orange / green / blue / white buttons | Input 0 / 1 / 2 / 3 / 4 | 2 / 3 / 4 / 5 / 6 (common on pin 1) |
 | Vacuum switch OUT1 (prize held) | Input 16 | 35 |
+| Vacuum switch OUT2 (weak grip, v1.25-v1.30) | Input 17 | 36 |
+| IR sensor of the prize chute (WIN / MISS, v1.31) | Input 18 | 37 |
 | Vacuum | Output 8 | 29 |
 | Buzzer (yellow cable) | Output 12 | pin 44 |
 | I/O box power: brown (+24 V), black (0 V) | free +V and -V terminals of the 24 V supply | |
@@ -246,6 +300,23 @@ first) and doesn't cut the program.
 - **v1.17 - v1.21:** vacuum switch on input 16 (real win / miss), capsules as
   prizes (`PrizeAbove`), higher carry height, smaller guard zone and no hole
   zone with capsules, second sensor check above the hole.
+- **v1.22 (Dec 13):** first HMI mode with arrows (memory bits). It didn't
+  work: the controller answers OK but ignores the memory writes (see the HMI
+  README).
+- **v1.23 - v1.24 (Dec 21):** HMI buttons through outputs (also refused while a
+  program runs), then **every HMI button starts its own short program**
+  (`main1` ... `main7`), with the state of the game kept in `Global Preserve`
+  variables.
+- **v1.25:** OUT2 of the pressure switch (input 17) as a second level.
+- **v1.26:** continuous sweeps like a real claw machine: PLAY sweeps
+  left/right until STOP, then front/back until the second STOP. New buttons
+  EASY/HARD (sweep speed), DEMO (the robot plays alone, the score doesn't
+  change) and RESET SCORE. DROP reads where the claw stopped (`HereCab`).
+- **v1.27 - v1.28:** countdown on the HMI during the sweeps (EASY 30 s, HARD
+  20 s); when the time is up the claw goes down where it is. Sweeps in CP steps
+  (`HmiSweepStep`), stronger grab (`GrabPress` 6).
+- **v1.29 - v1.30:** relative vacuum check (see the table above).
+- **v1.31:** WIN / MISS with the IR sensor on input 18.
 
 ## Plan
 
@@ -257,7 +328,9 @@ first) and doesn't cut the program.
 - [x] Vacuum pressure switch, so the program really knows if it caught the prize
 - [x] Printed capsules as prizes
 - [x] Wiring diagram (PDF) and CAD files in the repo (Dec 13)
+- [x] HMI screen to play the claw machine (Dec 21)
+- [x] Real WIN / MISS with an IR sensor in the prize chute (Dec 21)
+- [x] Music on the notebook (EASY / HARD music, win and lose sounds)
+- [ ] Final test of the IR sensor with many games before the presentation
 - [ ] Video + final documentation
-- [ ] Check the vacuum switch thresholds again (one wrong "Missed" on Dec 13)
 - [ ] Optional: automatic refill from the infeed
-- [ ] HMI screen to play with arrows (robot code ready, screen in progress, see [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-claw-machine-with-arrows---in-progress))

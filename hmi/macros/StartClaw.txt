@@ -1,0 +1,16 @@
+// StartClaw - EasyBuilder macro (Weintek), Task 3 claw machine
+// Sends START = task only if the robot is ready and not running.
+// The status addresses are shifted by one because of the driver
+// (STATUS_RUNNING = real Ready, STATUS_PAUSE = real Running), see hmi/README.md.
+// The same macro is copied for each button, only "task" changes:
+//   MACHINE ON = 3, DROP = 2 (StartDrop), END = 0 (StartEnd),
+//   RESET SCORE = 5, EASY/HARD = 6, DEMO = 7
+macro_command main()
+short task = 3
+bool ready = false, running = false
+GetData(ready, "Epson Robot Controller", STATUS_RUNNING, 0, 1)
+GetData(running, "Epson Robot Controller", STATUS_PAUSE, 0, 1)
+if ready == true and running == false then
+    SetData(task, "Epson Robot Controller", START, 0, 1)
+end if
+end macro_command

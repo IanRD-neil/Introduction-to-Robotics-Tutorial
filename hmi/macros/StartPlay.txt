@@ -1,0 +1,15 @@
+// StartPlay - EasyBuilder macro of the PLAY button (Task 3)
+// Starts main1 (corner + left/right sweep) and adds 1 to LW 202,
+// so the music script on the notebook starts the music right away.
+macro_command main()
+short task = 1, cnt = 0
+bool ready = false, running = false
+GetData(ready, "Epson Robot Controller", STATUS_RUNNING, 0, 1)
+GetData(running, "Epson Robot Controller", STATUS_PAUSE, 0, 1)
+if ready == true and running == false then
+    SetData(task, "Epson Robot Controller", START, 0, 1)
+    GetData(cnt, "Local HMI", LW, 202, 1)
+    cnt = cnt + 1
+    SetData(cnt, "Local HMI", LW, 202, 1)
+end if
+end macro_command

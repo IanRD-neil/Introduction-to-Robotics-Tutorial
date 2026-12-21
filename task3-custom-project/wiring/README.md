@@ -10,8 +10,8 @@ we found which pin is which I/O.
 
 ![Wiring diagram](task3-wiring-diagram.png)
 
-For the wiring of the whole cell (all the valves and sensors, 24 V, network
-and HMI), drawn in the style of the lab sheet, see
+For the as-built wiring of the whole cell (vacuum, pressure switch, IR
+sensor, 24 V, network and HMI), see
 [`docs/wiring/`](../../docs/wiring/README.md).
 
 ## How the I/O gets to the controller

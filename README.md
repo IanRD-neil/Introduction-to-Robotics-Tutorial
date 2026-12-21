@@ -56,7 +56,7 @@ three tasks:
 Before writing any code we had to calibrate the tool (TCP) and define a local
 coordinate system for each fixture. That is explained in
 [`docs/workcell-setup.md`](docs/workcell-setup.md), and both tasks depend on it.
-The wiring of the whole cell (I/O, valves, sensors, 24 V, network) is in
+The wiring of the whole cell (I/O, vacuum, sensors, 24 V, network) is in
 [`docs/wiring/`](docs/wiring/README.md).
 
 We also ran Task 1 and Task 2 in the **RC+ simulator**, in a virtual
@@ -74,7 +74,7 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 ├── README.md                     <- you are here
 ├── docs/
 │   ├── workcell-setup.md         <- cell layout, TCP calibration, local coordinates
-│   └── wiring/                   <- wiring diagram of the whole cell (Robot 2), lab sheet style
+│   └── wiring/                   <- as-built wiring of the whole cell (Robot 2), v3 with the IR sensor
 ├── task1-pick-and-place/
 │   ├── README.md                 <- how the Task 1 program works
 │   ├── Main.prg                  <- SPEL+ program (version of 14/12, tray rotated)
@@ -129,4 +129,5 @@ the problems we found are in [`hmi/README.md`](hmi/README.md).
 | Dec 13, 2026 (later) | Task 3 documentation: wiring diagram (PDF) with the pin table of the I/O board, photos of the panel, and all the CAD files (STL + STEP + code). |
 | Dec 13, 2026 (night) | HMI working: one RC+ project (`Final_HMI`) with the three tasks, and from the Weintek screen we can log in, choose Task 1/2/3 and START / PAUSE / CONTINUE / STOP / RESET. Found that the Weintek driver reads the RC+ 5 status shifted by one flag and fixed the lamp addresses. Started the Task 3 "joystick" mode for the HMI. |
 | Dec 14, 2026 | Task 1 with the tray in a new position and rotated: new Local 2 and Local 3, all points taught again and the moves of the program adjusted (pockets now along X). Ran Task 1 and Task 2 in the RC+ simulator with a virtual controller, our layout and a CAD model of the end effector. |
+| Dec 21, 2026 | New version (v3) of the cell wiring diagram: as-built wiring of the vacuum, pressure switch, I/O box and HMI, plus the new infrared sensor E18-D80NK on Input 18 (with a HW-316 24 V to 5 V converter). |
 | Next | Check the precision of the tasks when they run from the HMI. Find out why 2 of the 10 Task 2 runs missed parts. Task 3: check the vacuum switch thresholds (one wrong "Missed"), finish the CLAW window of the HMI, video. |

@@ -19,6 +19,11 @@ chute (input 18)**, not by the vacuum pressure switch any more. The HMI part
 [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
 The I/O box game still works the same.
 
+<p align="center">
+  <img src="../media/hmi-claw-screen.png" width="560"><br>
+  <sub>The CLAW screen of the HMI (final version)</sub>
+</p>
+
 <table>
   <tr>
     <td align="center"><img src="../media/task3-cabinet-front.jpg" width="300"></td>
@@ -331,6 +336,3 @@ first) and doesn't cut the program.
 - [x] HMI screen to play the claw machine (Dec 21)
 - [x] Real WIN / MISS with an IR sensor in the prize chute (Dec 21)
 - [x] Music on the notebook (EASY / HARD music, win and lose sounds)
-- [ ] Final test of the IR sensor with many games before the presentation
-- [ ] Video + final documentation
-- [ ] Optional: automatic refill from the infeed

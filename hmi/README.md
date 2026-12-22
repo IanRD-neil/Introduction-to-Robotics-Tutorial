@@ -104,7 +104,7 @@ Main page:
 | Object | Type | What it does |
 |---|---|---|
 | LOGIN | Set Bit | Logs in to the controller (needed after every restart of the controller) |
-| TASK 1 / TASK 2 / TASK 3 | Set Word | Selects the task number (the selected one lights up) |
+| TASK 1 / TASK 2 / TASK 3 | Set Word | Selects the task number (the selected one lights up). Later TASK 3 was replaced by the CLAW button, see [section 5](#the-screen-window-11-claw) |
 | CLEAR | Set Word | Clears the selection (0) |
 | START | Button + macro | Sends the selected number to START, only if the robot is ready and not running |
 | STOP / PAUSE / CONTINUE / RESET | Set Bit | Same as the buttons of the RC+ Run Window |
@@ -246,6 +246,19 @@ Game rules:
   [Task 3 README](../task3-custom-project/README.md#win--miss-with-the-infrared-sensor-v131).
 
 ### The screen (window 11 "CLAW")
+
+<p align="center">
+  <img src="../media/hmi-claw-screen.png" width="620"><br>
+  <sub>Final CLAW screen in EasyBuilder Pro (<code>HMI_EPSON_v4</code>, Dec 22). The red text is the address of each object, it is not shown on the real HMI.</sub>
+</p>
+
+We open it from the main page with the purple **CLAW** button, which took the
+place of TASK 3, and `<< MAIN` goes back:
+
+<p align="center">
+  <img src="../media/hmi-main-screen-claw-button.png" width="480"><br>
+  <sub>Main page with the CLAW button (Dec 19)</sub>
+</p>
 
 Every button is a **Set Bit** (Local HMI `LB-10` ... `LB-17`, momentary) with
 a macro that sends START with the right number. The macros are in

@@ -118,6 +118,11 @@ What we had to change to put them together:
 
 Main page:
 
+<p align="center">
+  <img src="../media/hmi-main-screen-final.png" width="560"><br>
+  <sub>Final main page in EasyBuilder Pro (<code>HMI_EPSON_v4</code>, Dec 22). The red text is the address of each object, it is not shown on the real HMI.</sub>
+</p>
+
 | Object | Type | What it does |
 |---|---|---|
 | LOGIN | Set Bit | Logs in to the controller (needed after every restart of the controller) |
@@ -270,12 +275,10 @@ Game rules:
 </p>
 
 We open it from the main page with the purple **CLAW** button, which took the
-place of TASK 3, and `<< MAIN` goes back:
-
-<p align="center">
-  <img src="../media/hmi-main-screen-claw-button.png" width="480"><br>
-  <sub>Main page with the CLAW button (Dec 19)</sub>
-</p>
+place of TASK 3 (see the picture in [section 3](#3-the-screen)), and `<< MAIN`
+goes back. Careful: TASK 1 and TASK 2 are still on the main page, but with the
+final program `main1` and `main2` are PLAY and DROP, so START there doesn't run
+the old tasks any more.
 
 Every button is a **Set Bit** (Local HMI `LB-10` ... `LB-17`, momentary) with
 a macro that sends START with the right number. The macros are in

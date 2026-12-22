@@ -47,6 +47,12 @@ three tasks:
     <td align="center"><img src="media/task3-cabinet-front.jpg" width="240"></td>
     <td align="center"><img src="media/hmi-claw-screen.png" width="300"></td>
   </tr>
+  <tr>
+    <td align="center" colspan="2"><b>Main page of the HMI</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="media/hmi-main-screen-final.png" width="300"></td>
+  </tr>
 </table>
 
 <sub>All GIFs are sped up 4x. The full videos are in [`media/`](media/)

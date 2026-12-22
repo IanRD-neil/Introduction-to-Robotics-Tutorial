@@ -58,6 +58,7 @@ three tasks:
 
 - **Robot:** Epson C3-A600S (6-axis), programmed in **Epson RC+** with the SPEL+ language.
 - **End effector:** vacuum nozzle. The vacuum is switched with **output bit 8** (`On 8` / `Off 8`).
+- **Sensors:** vacuum pressure switch (inputs 16 and 17) and, since Dec 21, an **infrared sensor E18-D80NK** in the prize chute of Task 3 (input 18), which decides WIN / MISS.
 - **Fixtures on the table:** infeed (stacks of parts), alignment station, tray ("part rack") and the TCP setup tool.
 - **Parts:** round tokens and rectangular blocks (20 x 24 mm), both 6 mm thick.
 

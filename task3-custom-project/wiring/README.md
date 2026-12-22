@@ -54,7 +54,7 @@ because pin 7 is Input 5. The table of the RC180 manual:
 | Buzzer (in the I/O box) | yellow | 44 | Output 12 | `BuzzerOut` |
 | I/O box power | brown / black | - | free +V / -V terminals of the 24 V supply | |
 | Vacuum switch OUT1 | black | 35 | Input 16 | `VacIn` |
-| Vacuum switch OUT2 | white | 36 | Input 17 | not used |
+| Vacuum switch OUT2 | white | 36 | Input 17 | `VacIn2` (only read since v1.31) |
 | IR sensor E18-D80NK (prize chute) | black | 37 | Input 18 | `PrizeIn` |
 | Vacuum solenoid valve | black | 29 | Output 8 | `VacOut` |
 
@@ -75,12 +75,22 @@ Mean Well **LRS-100-24**: 100-240 V AC in (white wires on L and N), 24 V DC /
   (red-covered terminal strips), which feeds the valves, the sensors and the
   vacuum switch.
 
+## Infrared sensor (E18-D80NK)
+
+In the prize chute of the cabinet, to see the capsule falling (WIN / MISS). It
+works at 5 V, so a HW-316 converter (24 V to 5 V) feeds only this sensor.
+Brown +5 V, blue 0 V, black NPN output to pin 37 (Input 18). How the program
+uses it is in the [Task 3 README](../README.md#win--miss-with-the-infrared-sensor-v131).
+
 ## Vacuum switch (Chelic PSV-40-02-PT)
+
+Since the infrared sensor (v1.31) it doesn't decide WIN / MISS any more, the
+program only prints its state.
 
 On the vacuum line of the nozzle. Range 10.0 to -101.3 kPa, supply 12-24 V,
 two NPN outputs: brown +, blue 0 V, black OUT1, white OUT2. We set it by hand
 (kPa, OUT1 = 1nO, 192 ms, P_1 = -50.0 / P_2 = -47.0); the details and the
-measured values are in the [Task 3 README](../README.md#did-you-really-win-vacuum-pressure-switch).
+measured values are in the [Task 3 README](../README.md#did-you-really-win-vacuum-pressure-switch-until-v130).
 In the photo below it shows 0.3 kPa because the vacuum is off.
 
 ## Photos

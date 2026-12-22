@@ -1,23 +1,22 @@
 # Task 3 - Robot Claw Machine
 
-**Status (Dec 5, 2026): finished and tested on the real robot, fully automatic
-with the I/O box.** The claw grabs our printed prize capsules with the vacuum,
-the vacuum pressure switch tells if you really won, and the prize comes out at
-the front of the cabinet. The game is played only with the buttons of the I/O
-box, without touching the PC.
+**Final version (v1.31, Dec 21-22, 2026).** The claw machine is played from the
+**HMI touch screen**, like a real arcade machine: MACHINE ON, PLAY, two STOP
+buttons, DROP, EASY / HARD level with a countdown, DEMO mode, score, and music
+on the notebook. The claw grabs our printed prize capsules with the vacuum and
+drops them in the prize hole. An **infrared sensor (E18-D80NK) in the prize
+chute, on input 18,** sees the capsule falling and decides **WIN or MISS**.
 
-**Update (Dec 13, 2026):** the cabinet was moved a little on the table, so we
-taught RefA (P20) and RefB (P21) again (they changed about 1-2 mm). The program
-didn't need any change, it calculates everything again from the marks.
+How it got here:
 
-**Update (Dec 21, 2026): the claw machine is now played from the HMI touch
-screen**, like a real arcade machine: MACHINE ON, PLAY, two STOP buttons,
-EASY / HARD level with a countdown timer, DEMO mode, score, and music on the
-notebook. And **WIN / MISS is now decided by an infrared sensor in the prize
-chute (input 18)**, not by the vacuum pressure switch any more. The HMI part
-(screen, macros, why every button starts a small program) is explained in
-[`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
-The I/O box game still works the same.
+| Date | What changed |
+|---|---|
+| Dec 5 | First finished version (v1.21): played with the buttons of the I/O box, fully automatic. The vacuum pressure switch decided WIN / MISS |
+| Dec 13 | The cabinet was moved a little, so we taught RefA (P20) and RefB (P21) again. The program didn't need any change, it calculates everything from the marks |
+| Dec 21 | Game on the HMI, music, new points (the cabinet was moved again), and the **infrared sensor** instead of the pressure switch for WIN / MISS |
+
+The HMI part (screen, macros, why every button starts a small program) is
+explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
 
 <p align="center">
   <img src="../media/hmi-claw-screen.png" width="560"><br>
@@ -57,7 +56,28 @@ For the integration task we turned the robot cell into an arcade **claw
 machine**. The robot is the claw and the vacuum nozzle grabs the prize. The
 prizes are 3D-printed capsules (32 mm diameter, 20 mm high) with a candy inside.
 
-## How to play
+## How to play (final version, HMI)
+
+1. **MACHINE ON:** the robot goes up and waits above the prize hole. The score
+   goes back to 0.
+2. **EASY/HARD** changes the level: EASY has a slower sweep and 30 s, HARD a
+   faster one and 20 s.
+3. **PLAY:** the claw goes to the front-left corner and starts moving left and
+   right. The countdown and the music start.
+4. **STOP ←→** stops it and the claw starts moving front and back. **STOP ↑↓**
+   stops it over the prize.
+5. **DROP:** it goes down with the vacuum on, lifts the capsule, takes it to the
+   hole and releases it. If the time runs out before, it goes down where it is.
+6. If the infrared sensor sees the capsule falling, the screen shows the win
+   message, WINS goes up by 1 and there are 3 short beeps. If not, it's a miss
+   (1 long beep).
+7. **END** turns the machine off. **DEMO** makes the robot play one game alone,
+   and **RESET SCORE** clears the score.
+
+## How to play with the I/O box (first version, v1.21)
+
+This is the game of [`Main.prg`](Main.prg), without the HMI. Here the pressure
+switch decides if you won.
 
 | Button | Type | What it does |
 |---|---|---|
@@ -156,7 +176,10 @@ but `P*` gave error 4066. Now the claw moves in small steps (4 mm) with `CP`
 and the program checks the button between steps, so it stops where you press
 and we already know the position (no need to read it back).
 
-### Did you really win? (vacuum pressure switch)
+### Did you really win? (vacuum pressure switch, until v1.30)
+
+This is how it worked before the infrared sensor. The final version uses the
+sensor, see [the next section](#win--miss-with-the-infrared-sensor-v131).
 
 The cell has a Chelic **PSV-40-02** vacuum switch on the nozzle line. Its OUT1
 (black cable) goes to **input 16**. We measured the vacuum with the display:
@@ -190,8 +213,8 @@ The program checks the sensor twice:
    slow at the bottom but the claw is holding the prize at the top, it's a win.
 
 Dec 13: in one game it said "Missed" but the claw had the prize. The margin
-between -44 kPa (free) and -50 kPa (ON) is small, so we have to check on the
-display how much vacuum it gets now and maybe change P_1 / P_2 again.
+between -44 kPa (free) and -50 kPa (ON) is small, so the setting was very
+sensitive.
 
 **Dec 21: why we stopped using the pressure switch to decide.** With the
 printed capsules the vacuum was much weaker than with the tokens (about
@@ -335,7 +358,7 @@ first) and doesn't cut the program.
 - [x] Design the cabinet and the prize capsules (CAD) and print them
 - [x] Teach the points and test with vacuum on the real robot
 - [x] Play with the I/O box only (Remote I/O + Auto)
-- [x] Vacuum pressure switch, so the program really knows if it caught the prize
+- [x] Vacuum pressure switch to know if it caught the prize (replaced by the IR sensor on Dec 21)
 - [x] Printed capsules as prizes
 - [x] Wiring diagram (PDF) and CAD files in the repo (Dec 13)
 - [x] HMI screen to play the claw machine (Dec 21)

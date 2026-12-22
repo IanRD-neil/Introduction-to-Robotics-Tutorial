@@ -26,8 +26,8 @@ also as PNG below)
 | 34 | Input common 16-23 | +24 V | |
 | 33 | Output common 8-15 | 0 V | |
 | 35 | Input 16 | `VacIn` | pressure switch OUT1 (black) |
-| 36 | Input 17 | not used | pressure switch OUT2 (white) |
-| 37 | Input 18 | proximity | IR sensor OUT (black) |
+| 36 | Input 17 | `VacIn2` (only read) | pressure switch OUT2 (white) |
+| 37 | Input 18 | `PrizeIn` | IR sensor OUT (black) |
 | 29 | Output 8 | `VacOut` | vacuum solenoid valve (black) |
 | 1 | Input common 0-7 | 0 V | I/O box button common (blue) |
 | 2 | Input 0 | `BtnStop` | red, end game (latching) |

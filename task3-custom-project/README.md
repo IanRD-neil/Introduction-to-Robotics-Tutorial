@@ -36,15 +36,17 @@ The I/O box game still works the same.
 </table>
 
 Files:
+- **Final version (v1.31, HMI + IR sensor):**
+  [`hmi/Final_HMI/1.prg`](../hmi/Final_HMI/1.prg) with the points
+  [`Task3.pts`](../hmi/Final_HMI/Task3.pts) (Dec 21). It's in the RC+ project of
+  the HMI, explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
 - [`Main.prg`](Main.prg) (v1.21, the game with the I/O box buttons). It has two programs:
   - `main`: the game.
   - `main1`: I/O test, prints every input that changes (we used it to find
     which input each button is connected to).
-- The final version for the exam (v1.31, HMI + IR sensor) is in the RC+
-  project of the HMI (`Final_HMI`), explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
-- [`Points.pts`](Points.pts): the points of the project (P20, P21 and P22 are
-  the Task 3 ones, the others are from Task 1/2). This file still has the
-  Dec 5 points; the current ones (Dec 21) are in the table in
+- [`Points.pts`](Points.pts): the points of v1.21, taught on Dec 13 (P20, P21
+  and P22 are the Task 3 ones, the others are from Task 1/2). The cabinet was
+  moved after that, so the points to use now are the Dec 21 ones, see
   [Cabinet coordinate system](#cabinet-coordinate-system-our-own-local).
 - [`wiring/`](wiring/): **wiring diagram (PDF)**, pin table of the I/O board
   and photos of the panel.
@@ -113,13 +115,16 @@ so it still drops fine.
 **Dec 21:** the capsule was falling outside the cabinet. The cabinet had been
 moved about 34 mm, and the first time we taught the new points we saved them
 in `Points.pts` instead of `Task3.pts` (the file that `main3` of the HMI
-project loads). We taught them again in the right file:
+project loads). These are the values in the final
+[`Task3.pts`](../hmi/Final_HMI/Task3.pts) (X and Y are new, the heights are still
+the ones of Dec 13, they only changed 0.1-0.3 mm in P20 and P21, and the Z of
+P22 is not used):
 
 | Point | X | Y | Z | U | V | W |
 |---|---|---|---|---|---|---|
-| P20 RefA | 561.727 | 53.581 | 118.139 | 29.429 | 0 | -180 |
-| P21 RefB | 397.568 | -107.540 | 115.804 | 29.429 | 0 | -180 |
-| P22 HoleDrop | 414.439 | 48.987 | 147.175 | 29.429 | 0 | -180 |
+| P20 RefA | 561.727 | 53.581 | 117.871 | 29.429 | 0 | -180 |
+| P21 RefB | 397.568 | -107.540 | 115.937 | 29.429 | 0 | 180 |
+| P22 HoleDrop | 414.439 | 48.987 | 153.852 | 29.429 | 0 | -180 |
 
 (Dec 13 values: P20 527.731 / 52.796 / 117.871, P21 364.901 / -108.520 /
 115.937, P22 374.377 / 40.463 / 153.852. Dec 5 values: P20 525.604 / 52.718 /

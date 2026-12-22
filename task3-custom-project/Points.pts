@@ -1,4 +1,4 @@
-ENVT0100,LM:2026/12/05 10:46:39:586,DS:0000002368,CS:12908,MA:08-F9-7E-F5-14-63,EI:           
+ENVT0100,LM:2026/12/13 09:07:51:766,DS:0000002366,CS:06488,MA:08-F9-7E-F5-14-63,EI:           
 sVersion="1.0.0"
 nDisplayMode=4
 nNumberOfPoints=10
@@ -132,9 +132,9 @@ Point8 {
 	nNumber=20
 	sLabel=""
 	sDescription="RefA"
-	rX=525.604
-	rY=52.718
-	rZ=117.979
+	rX=527.731
+	rY=52.796
+	rZ=117.871
 	rU=29.429
 	rV=0
 	rW=-180
@@ -150,12 +150,12 @@ Point9 {
 	nNumber=21
 	sLabel=""
 	sDescription="RefB"
-	rX=363.656
-	rY=-107.912
+	rX=364.901
+	rY=-108.52
 	rZ=115.937
 	rU=29.429
 	rV=0
-	rW=-180
+	rW=180
 	nLocal=0
 	nHand=1
 	nElbow=1

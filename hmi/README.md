@@ -87,6 +87,23 @@ function `mainN`. Because of that we joined the three tasks in one project:
 | `main3` | Task 3, claw machine (same game as [`task3-custom-project`](../task3-custom-project/), plus the HMI mode below) | `Task3.pts` |
 | `main4` | Task 3 I/O test (does not move the robot, useful to test START/STOP from the HMI) | - |
 
+### Files of the project
+
+The final RC+ files are in [`Final_HMI/`](Final_HMI/), copied from the
+notebook we use in the lab:
+
+| File | What it is |
+|---|---|
+| [`1.prg`](Final_HMI/1.prg) | The whole program, final version (Dec 21-22, claw machine v1.31). Task 1, Task 2 and the I/O test are inside too |
+| [`Task3.pts`](Final_HMI/Task3.pts) | Points of the claw machine (P20-P22, taught on Dec 21) |
+| [`Points.pts`](Final_HMI/Points.pts) | Points of Task 2. It also has P20-P22 at the end, we saved them there by mistake on Dec 21 and Task 2 doesn't use them |
+| [`Task1.pts`](Final_HMI/Task1.pts) | Points of Task 1 of Dec 12, from before the tray was rotated (Dec 14) |
+
+To open it: make a new RC+ project, copy the four files into its folder, add
+them in **Project > Edit** and do a **Rebuild**. The claw machine and Task 2 set
+Tool 1 by code, but the old Task 1 uses the tool and the locals stored in the
+controller.
+
 What we had to change to put them together:
 - Each `mainN` starts with `LoadPoints` of its own point file, so the points
   of one task never mix with the others (Task 1 and Task 2 have points with
@@ -240,7 +257,7 @@ Game rules:
 - **EASY:** slower sweep, 30 s. **HARD:** faster sweep, 20 s. (`SweepS` 110 /
   180 with `SpeedPct` 50, about 55 / 90 mm/s.)
 - The time counts down on the screen during the sweeps (the sweeps go in
-  small CP steps, `HmiSweepStep`, and the time is checked at every step). If
+  small CP steps, `HmiSweepStep` = 32 mm, and the time is checked at every step). If
   it reaches 0, the claw goes down where it is (`ClawTimeUp`).
 - WIN / MISS is decided by the IR sensor of the prize chute (input 18), see the
   [Task 3 README](../task3-custom-project/README.md#win--miss-with-the-infrared-sensor-v131).
@@ -346,8 +363,7 @@ we play. `claw_music.ps1 -TestSound` only tests the sound, without the HMI.
 7. When we leave the lab: Control Device back to **PC**, Remote Control
    outputs as they were, and tell the TA.
 
-## Next
+## Known issue
 
-- Final test of the IR sensor with many games before the presentation.
 - If the level is changed and PLAY is pressed in less than 1 s, the old music
   can play (the level reaches the notebook every 1 s).

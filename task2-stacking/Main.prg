@@ -116,6 +116,11 @@ Boolean gAtTower     ' True = the nozzle is still down on the tower (just releas
 Double gZUp          ' release height used on the tower last time [mm]
 Double gPickZ        ' height where the last part was picked [mm]
 
+Function main2
+	Call main
+	
+Fend
+
 Function main
 
 	NTokens = 10
@@ -439,9 +444,9 @@ Function JumpToPick(isBlock As Boolean, z As Double)
 	AccelS LinAccel, LinAccel, TowerDepAcc, EmptyDepDec, EmptyAppAcc, EmptyAppDec   ' empty nozzle: faster
 	If UseIO = True Then
 		If isBlock = True Then
-			Jump3 Stack_Base :U(PlaceU) -Z(gZUp + ApproachH), Infeed_Block -Z(z + PickClear), Infeed_Block -Z(z) C2 !D10; On 8!
+			Jump3 Stack_Base :U(PlaceU) -Z(gZUp + ApproachH), Infeed_Block -Z(z + PickClear), Infeed_Block -Z(z) C2 ! D10; On 8 !
 		Else
-			Jump3 Stack_Base :U(PlaceU) -Z(gZUp + ApproachH), Infeed_Token -Z(z + PickClear), Infeed_Token -Z(z) C2 !D10; On 8!
+			Jump3 Stack_Base :U(PlaceU) -Z(gZUp + ApproachH), Infeed_Token -Z(z + PickClear), Infeed_Token -Z(z) C2 ! D10; On 8 !
 		EndIf
 	Else
 		If isBlock = True Then

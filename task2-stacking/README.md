@@ -218,7 +218,8 @@ fast, because in the exam the tower is timed. Our goal was less than 55 s for
 the 20 parts, without the tower falling. We filmed every test with a phone and
 looked at the videos frame by frame to see what went wrong. The program went
 from v4 to v5.2 that day. The final program is [`Main.prg`](Main.prg) and the
-points are in [`Points.pts`](Points.pts).
+points are in [`Points.pts`](Points.pts). (After that we only added a small
+`main2` that calls `main`, so it can also be started as program 2.)
 
 ### Where the tower is now
 

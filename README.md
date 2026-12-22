@@ -12,7 +12,7 @@ three tasks:
 |---|---|---|---|
 | 1 | **Pick and place**: moves tokens and blocks from the infeed to the tray, passing through an alignment station. The base code was given by the course. Version of 14/12 with the tray rotated. | Done | [`task1-pick-and-place`](task1-pick-and-place/) |
 | 2 | **Stacking**: builds one tower of 20 parts (10 blocks + 10 tokens, alternating) on the table. Final version: 45.5 s, automatic with the I/O box. | Done | [`task2-stacking`](task2-stacking/) |
-| 3 | **Integration project: Robot Claw Machine**. Our classmates play an arcade claw machine where the robot is the claw (I/O box buttons, buzzer, vacuum switch, 3D-printed cabinet and capsules, remote control). | Done | [`task3-custom-project`](task3-custom-project/) |
+| 3 | **Integration project: Robot Claw Machine**. Our classmates play an arcade claw machine where the robot is the claw. Final version (v1.31): played from the HMI touch screen, with an IR sensor for WIN / MISS, music, and a 3D-printed cabinet and capsules. | Done | [`task3-custom-project`](task3-custom-project/) |
 
 ## Demos
 
@@ -38,6 +38,14 @@ three tasks:
   </tr>
   <tr>
     <td align="center" colspan="2"><img src="media/hmi-task2-run.gif" width="240"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Task 3 - Claw machine (cabinet)</b></td>
+    <td align="center"><b>Task 3 - Screen of the game (HMI)</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="media/task3-cabinet-front.jpg" width="240"></td>
+    <td align="center"><img src="media/hmi-claw-screen.png" width="300"></td>
   </tr>
 </table>
 
@@ -87,8 +95,8 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
 │   └── Points.pts                <- points of Task 2 (infeed, Retract_Safe, Stack_Base)
 ├── task3-custom-project/
 │   ├── README.md                 <- how the claw machine works, I/O and remote control
-│   ├── Main.prg                  <- SPEL+ program (game + I/O test)
-│   ├── Points.pts                <- points of the project (P20-P22 for Task 3)
+│   ├── Main.prg                  <- SPEL+ program v1.21 (game with the I/O box + I/O test)
+│   ├── Points.pts                <- points of v1.21 (13/12, P20-P22 for Task 3)
 │   ├── wiring/                   <- wiring of the claw machine (diagram v3), I/O pin table, photos of the panel
 │   └── cad/                      <- 3D-printed cabinet and capsules (STL, STEP, CadQuery code)
 ├── simulation/
@@ -96,6 +104,7 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
 │   └── cad/                      <- model of our vacuum end effector (STEP, VRML, CadQuery code)
 ├── hmi/
 │   ├── README.md                 <- Weintek HMI: settings, the 3 tasks, the claw machine screen, problems we solved
+│   ├── Final_HMI/                <- FINAL RC+ program of the exam (1.prg, v1.31) and its 3 point files
 │   ├── macros/                   <- EasyBuilder macros of the CLAW screen (PLAY, STOP, start task N)
 │   └── music/                    <- claw_music.ps1 + Start_Music.bat (music on the notebook)
 └── media/                        <- GIFs, photos and videos of the runs (HMI, simulation)
@@ -109,6 +118,9 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
    own points since 08/12, with `Stack_Base` for the tower since 13/12). For
    Task 1 the points of 14/12 (tray rotated) are only in the table of its
    README, so they have to be taught or typed in Robot Manager.
+   The final claw machine (HMI version) is a project of its own:
+   [`hmi/Final_HMI/`](hmi/Final_HMI/), see the
+   [HMI README](hmi/README.md#files-of-the-project).
 3. Check that **Tool 1** and the **locals** are still the ones of our group
    (they are stored in the controller, and other groups use the same robot).
    Task 2 sets its Local 2 by code, so before Task 1 we put Local 2 back
@@ -135,4 +147,4 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
 | Dec 14, 2026 | Task 1 with the tray in a new position and rotated: new Local 2 and Local 3, all points taught again and the moves of the program adjusted (pockets now along X). Ran Task 1 and Task 2 in the RC+ simulator with a virtual controller, our layout and a CAD model of the end effector. |
 | Dec 21, 2026 | New version (v3) of the cell wiring diagram: as-built wiring of the vacuum, pressure switch, I/O box and HMI, plus the new infrared sensor E18-D80NK on Input 18 (with a HW-316 24 V to 5 V converter). |
 | Dec 21, 2026 | Task 3 on the HMI: the controller ignores memory writes from the network, so every button of the CLAW screen starts its own short program. Continuous sweeps with two STOP buttons, countdown (EASY 30 s / HARD 20 s), DEMO, RESET SCORE and score on the screen. Music on the notebook (Modbus from the HMI). The vacuum with the printed capsules was not reliable, so WIN / MISS is now decided by an IR sensor in the prize chute (input 18). Cabinet moved, P20-P22 taught again. New cell wiring diagram (v3). |
-| Next | Presentation of Task 3 (Dec 22). Test the IR sensor with many games before. Video. After the exam: Control Device back to PC and Remote Control outputs as they were. |
+| Dec 22, 2026 | Added the final files from the lab notebook: RC+ project `Final_HMI` (v1.31) with its three point files, and the real Task 3 points of Dec 13 and Dec 21. Final CLAW screen of the HMI, and the v3 wiring diagram also in the Task 3 folder. |

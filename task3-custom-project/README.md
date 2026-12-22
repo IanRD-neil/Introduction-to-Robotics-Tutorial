@@ -8,7 +8,16 @@ drops them in the prize hole. An **infrared sensor (E18-D80NK) in front
 of the prize tray, on input 18,** sees the capsule coming out and decides **WIN
 or MISS**.
 
-How it got here:
+## Video
+
+<p align="center">
+  <a href="https://youtu.be/DMJR1f3G8ls"><img src="https://i.ytimg.com/vi/DMJR1f3G8ls/maxresdefault.jpg" width="560" alt="Video of the claw machine on YouTube"></a><br>
+  <sub>Final presentation of Task 3 (8 min, on the YouTube channel of the course). Click the picture to <a href="https://youtu.be/DMJR1f3G8ls">watch the video</a>.</sub>
+</p>
+
+We show the HMI and explain how the game works, and then our classmates play it.
+
+## How it got here
 
 | Date | What changed |
 |---|---|

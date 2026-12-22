@@ -40,6 +40,12 @@ three tasks:
     <td align="center" colspan="2"><img src="media/hmi-task2-run.gif" width="240"></td>
   </tr>
   <tr>
+    <td align="center" colspan="2"><b>Task 3 - Claw machine, final presentation (YouTube, 8 min)</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><a href="https://youtu.be/DMJR1f3G8ls"><img src="https://i.ytimg.com/vi/DMJR1f3G8ls/maxresdefault.jpg" width="480" alt="Video of Task 3 on YouTube"></a><br><sub>Click the picture to <a href="https://youtu.be/DMJR1f3G8ls">watch the video</a></sub></td>
+  </tr>
+  <tr>
     <td align="center"><b>Task 3 - Claw machine (cabinet)</b></td>
     <td align="center"><b>Task 3 - Screen of the game (HMI)</b></td>
   </tr>
@@ -57,7 +63,8 @@ three tasks:
 
 <sub>All GIFs are sped up 4x. The full videos are in [`media/`](media/)
 (`hmi-task2-run.mp4`, `task1-pick-and-place-simulation.mp4`,
-`task2-stacking-simulation.mp4`). How we made the simulation is in
+`task2-stacking-simulation.mp4`), and the one of Task 3 is on
+[YouTube](https://youtu.be/DMJR1f3G8ls). How we made the simulation is in
 [`simulation/`](simulation/README.md).</sub>
 
 ## The robot cell
@@ -157,3 +164,4 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook:
 | Dec 21, 2026 | New version (v3) of the cell wiring diagram: as-built wiring of the vacuum, pressure switch, I/O box and HMI, plus the new infrared sensor E18-D80NK on Input 18 (with a HW-316 24 V to 5 V converter). |
 | Dec 21, 2026 | Task 3 on the HMI: the controller ignores memory writes from the network, so every button of the CLAW screen starts its own short program. Continuous sweeps with two STOP buttons, countdown (EASY 30 s / HARD 20 s), DEMO, RESET SCORE and score on the screen. Music on the notebook (Modbus from the HMI). The vacuum with the printed capsules was not reliable, so WIN / MISS is now decided by an IR sensor at the prize exit (input 18). Cabinet moved, P20-P22 taught again. New cell wiring diagram (v3). |
 | Dec 22, 2026 | Added the final files from the lab notebook: RC+ project `Final_HMI` (v1.31) with its three point files, and the real Task 3 points of Dec 13 and Dec 21. Final CLAW screen of the HMI, and the v3 wiring diagram also in the Task 3 folder. |
+| Dec 22, 2026 (night) | Added the [video of the Task 3 presentation](https://youtu.be/DMJR1f3G8ls): we explain the claw machine and our classmates play it from the HMI. |

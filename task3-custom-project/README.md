@@ -11,7 +11,7 @@ or MISS**.
 ## Video
 
 <p align="center">
-  <a href="https://youtu.be/DMJR1f3G8ls"><img src="https://i.ytimg.com/vi/DMJR1f3G8ls/maxresdefault.jpg" width="560" alt="Video of the claw machine on YouTube"></a><br>
+  <a href="https://youtu.be/DMJR1f3G8ls"><img src="../media/task3-video-cover.jpg" width="480" alt="Video of the claw machine on YouTube"></a><br>
   <sub>Final presentation of Task 3 (8 min, on the YouTube channel of the course). Click the picture to <a href="https://youtu.be/DMJR1f3G8ls">watch the video</a>.</sub>
 </p>
 

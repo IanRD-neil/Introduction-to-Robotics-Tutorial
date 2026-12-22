@@ -43,7 +43,7 @@ three tasks:
     <td align="center" colspan="2"><b>Task 3 - Claw machine, final presentation (YouTube, 8 min)</b></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><a href="https://youtu.be/DMJR1f3G8ls"><img src="https://i.ytimg.com/vi/DMJR1f3G8ls/maxresdefault.jpg" width="480" alt="Video of Task 3 on YouTube"></a><br><sub>Click the picture to <a href="https://youtu.be/DMJR1f3G8ls">watch the video</a></sub></td>
+    <td align="center" colspan="2"><a href="https://youtu.be/DMJR1f3G8ls"><img src="media/task3-video-cover.jpg" width="480" alt="Video of Task 3 on YouTube"></a><br><sub>Click the picture to <a href="https://youtu.be/DMJR1f3G8ls">watch the video</a></sub></td>
   </tr>
   <tr>
     <td align="center"><b>Task 3 - Claw machine (cabinet)</b></td>

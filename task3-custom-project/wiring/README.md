@@ -103,7 +103,7 @@ In the photo below it shows 0.3 kPa because the vacuum is off.
 
 (From Dec 13, before we added the IR sensor on pin 37.)
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><img src="../../media/task3-wiring-panel-overview.jpg" width="330"></td>
     <td align="center"><img src="../../media/task3-wiring-terminal-board-top.jpg" width="330"></td>

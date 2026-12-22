@@ -24,7 +24,7 @@ explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-m
   <sub>The CLAW screen of the HMI (final version)</sub>
 </p>
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><img src="../media/task3-cabinet-front.jpg" width="300"></td>
     <td align="center"><img src="../media/task3-cabinet-top.jpg" width="300"></td>

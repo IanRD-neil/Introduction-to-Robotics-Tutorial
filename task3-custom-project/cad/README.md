@@ -5,7 +5,7 @@ prize capsules. We modelled them in Python with **CadQuery**, so the model is
 code and we could change the measurements fast every time something didn't
 fit on the real table. The files here are the last version (**v4.3**).
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><img src="cabinet_v4.3_preview.png" width="420"></td>
     <td align="center"><img src="capsule_preview.png" width="260"></td>

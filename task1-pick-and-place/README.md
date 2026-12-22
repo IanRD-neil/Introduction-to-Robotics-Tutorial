@@ -27,7 +27,7 @@ Files:
 
 ## Result on the real robot
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><img src="../media/task1-pick-and-place-run.gif" width="240"><br><sub>Full run (GIF sped up 4x)</sub></td>
     <td align="center"><img src="../media/task1-before.jpg" width="240"><br><sub>Before: parts in the infeed (left), alignment station (right), empty tray (front)</sub></td>

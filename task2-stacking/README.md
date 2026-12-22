@@ -7,7 +7,7 @@
 > stop). See [Update 13/12](#update-1312-final-version-for-the-exam) at the
 > end. The sections in between explain the first versions (Nov 21 and Dec 8).
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><img src="../media/task2-stacking-final-run.gif" width="240"><br><sub>Final run, 20 parts in 45.5 s (GIF sped up 4x)</sub></td>
     <td align="center"><img src="../media/task2-final-tower.jpg" width="240"><br><sub>The finished tower: block / token alternating, 20 levels</sub></td>
@@ -38,7 +38,7 @@ File: [`Main.prg`](Main.prg) (SPEL+, Epson RC+).
 
 ## Result on the real robot
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><img src="../media/task2-stacking-run.gif" width="240"><br><sub>Full run with vacuum (GIF sped up 4x)</sub></td>
     <td align="center"><img src="../media/task2-before.jpg" width="240"><br><sub>Before: token and block stacks in the infeed, empty tray</sub></td>

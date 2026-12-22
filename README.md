@@ -16,7 +16,7 @@ three tasks:
 
 ## Demos
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><b>Task 1 - Pick and place</b></td>
     <td align="center"><b>Task 2 - Stacking</b></td>

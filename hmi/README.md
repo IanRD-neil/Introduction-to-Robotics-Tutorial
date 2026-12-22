@@ -18,7 +18,7 @@ got there (it was not easy) is in [section 5](#5-task-3-from-the-hmi-the-claw-ma
 
 ## Video: Task 2 started from the HMI (13/12)
 
-<table>
+<table align="center">
   <tr>
     <td align="center"><img src="../media/hmi-main-screen.jpg" width="260"></td>
     <td align="center"><img src="../media/hmi-task2-run.gif" width="300"></td>

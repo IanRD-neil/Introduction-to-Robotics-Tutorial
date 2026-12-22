@@ -1,7 +1,7 @@
 // StartClaw - EasyBuilder macro (Weintek), Task 3 claw machine
 // Sends START = task only if the robot is ready and not running.
 // The status addresses are shifted by one because of the driver
-// (STATUS_RUNNING = real Ready, STATUS_PAUSE = real Running), see hmi/README.md.
+// (STATUS_RUNNING = real Ready, STATUS_PAUSE = real Running), see the HMI README.
 // The same macro is copied for each button, only "task" changes:
 //   MACHINE ON = 3, DROP = 2 (StartDrop), END = 0 (StartEnd),
 //   RESET SCORE = 5, EASY/HARD = 6, DEMO = 7

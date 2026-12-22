@@ -82,7 +82,8 @@ For the exam the three tasks are also run from a **touch screen (HMI)**:
 Weintek MT8072iP connected to the controller by Ethernet. How we set it up and
 the problems we found are in [`hmi/README.md`](hmi/README.md). Since Dec 21
 the claw machine of Task 3 is played from the HMI too, with its own screen,
-countdown, EASY / HARD levels, DEMO mode and music on the notebook.
+countdown, EASY / HARD levels, DEMO mode and music on the notebook:
+[`task3-custom-project/hmi/`](task3-custom-project/hmi/README.md).
 
 ## Repository structure
 
@@ -104,16 +105,17 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
 │   ├── README.md                 <- how the claw machine works, I/O and remote control
 │   ├── Main.prg                  <- SPEL+ program v1.21 (game with the I/O box + I/O test)
 │   ├── Points.pts                <- points of v1.21 (13/12, P20-P22 for Task 3)
+│   ├── hmi/                      <- HMI of the claw machine (screens, buttons)
+│   │   ├── Final_HMI/            <- FINAL RC+ program of the exam (1.prg, v1.31) and its 3 point files
+│   │   ├── macros/               <- EasyBuilder macros of the CLAW screen
+│   │   └── music/                <- claw_music.ps1 + Start_Music.bat (music on the notebook)
 │   ├── wiring/                   <- wiring of the claw machine (diagram v3), I/O pin table, photos of the panel
 │   └── cad/                      <- 3D-printed cabinet and capsules (STL, STEP, CadQuery code)
 ├── simulation/
 │   ├── README.md                 <- Task 1 and Task 2 in the RC+ simulator (virtual controller, layout, times)
 │   └── cad/                      <- model of our vacuum end effector (STEP, VRML, CadQuery code)
 ├── hmi/
-│   ├── README.md                 <- Weintek HMI: settings, the 3 tasks, the claw machine screen, problems we solved
-│   ├── Final_HMI/                <- FINAL RC+ program of the exam (1.prg, v1.31) and its 3 point files
-│   ├── macros/                   <- EasyBuilder macros of the CLAW screen (PLAY, STOP, start task N)
-│   └── music/                    <- claw_music.ps1 + Start_Music.bat (music on the notebook)
+│   └── README.md                 <- Weintek HMI: connection, controller settings, main page, problems we solved
 └── media/                        <- GIFs, photos and videos of the runs (HMI, simulation)
 ```
 
@@ -126,8 +128,8 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
    Task 1 the points of 14/12 (tray rotated) are only in the table of its
    README, so they have to be taught or typed in Robot Manager.
    The final claw machine (HMI version) is a project of its own:
-   [`hmi/Final_HMI/`](hmi/Final_HMI/), see the
-   [HMI README](hmi/README.md#files-of-the-project).
+   [`task3-custom-project/hmi/Final_HMI/`](task3-custom-project/hmi/Final_HMI/), see the
+   [HMI of Task 3](task3-custom-project/hmi/README.md#the-rc-project-final_hmi).
 3. Check that **Tool 1** and the **locals** are still the ones of our group
    (they are stored in the controller, and other groups use the same robot).
    Task 2 sets its Local 2 by code, so before Task 1 we put Local 2 back

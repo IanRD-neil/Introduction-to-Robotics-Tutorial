@@ -16,8 +16,8 @@ How it got here:
 | Dec 13 | The cabinet was moved a little, so we taught RefA (P20) and RefB (P21) again. The program didn't need any change, it calculates everything from the marks |
 | Dec 21 | Game on the HMI, music, new points (the cabinet was moved again), and the **infrared sensor** instead of the pressure switch for WIN / MISS |
 
-The HMI part (screen, macros, why every button starts a small program) is
-explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
+**The HMI has its own page: [`hmi/`](hmi/README.md)** (screens, buttons, macros,
+music, and why every button starts a small program).
 
 <p align="center">
   <img src="../media/hmi-claw-screen.png" width="560"><br>
@@ -37,9 +37,9 @@ explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-m
 
 Files:
 - **Final version (v1.31, HMI + IR sensor):**
-  [`hmi/Final_HMI/1.prg`](../hmi/Final_HMI/1.prg) with the points
-  [`Task3.pts`](../hmi/Final_HMI/Task3.pts) (Dec 21). It's in the RC+ project of
-  the HMI, explained in [`hmi/README.md`](../hmi/README.md#5-task-3-from-the-hmi-the-claw-machine-screen).
+  [`hmi/Final_HMI/1.prg`](hmi/Final_HMI/1.prg) with the points
+  [`Task3.pts`](hmi/Final_HMI/Task3.pts) (Dec 21).
+- [`hmi/`](hmi/README.md): **HMI of the game**: screens, buttons, macros and music.
 - [`Main.prg`](Main.prg) (v1.21, the game with the I/O box buttons). It has two programs:
   - `main`: the game.
   - `main1`: I/O test, prints every input that changes (we used it to find
@@ -137,7 +137,7 @@ so it still drops fine.
 moved about 34 mm, and the first time we taught the new points we saved them
 in `Points.pts` instead of `Task3.pts` (the file that `main3` of the HMI
 project loads). These are the values in the final
-[`Task3.pts`](../hmi/Final_HMI/Task3.pts) (X and Y are new, the heights are still
+[`Task3.pts`](hmi/Final_HMI/Task3.pts) (X and Y are new, the heights are still
 the ones of Dec 13, they only changed 0.1-0.3 mm in P20 and P21, and the Z of
 P22 is not used):
 

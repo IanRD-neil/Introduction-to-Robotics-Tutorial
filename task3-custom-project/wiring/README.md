@@ -3,7 +3,7 @@
 Wiring of the I/O that the claw machine uses on Robot 2. Most of the cell was
 already wired by the lab (terminal board, power supply, valves, sensors). For
 Task 3 we added the **buzzer wire**, the **power of the I/O box** and the
-**infrared sensor of the prize chute** (Dec 21), and we found which pin is
+**infrared sensor of the prize exit** (Dec 21), and we found which pin is
 which I/O.
 
 **Wiring diagram (v3, Dec 21):** [`robot2-cell-wiring.pdf`](../../docs/wiring/robot2-cell-wiring.pdf)
@@ -55,7 +55,7 @@ because pin 7 is Input 5. The table of the RC180 manual:
 | I/O box power | brown / black | - | free +V / -V terminals of the 24 V supply | |
 | Vacuum switch OUT1 | black | 35 | Input 16 | `VacIn` |
 | Vacuum switch OUT2 | white | 36 | Input 17 | `VacIn2` (only read since v1.31) |
-| IR sensor E18-D80NK (prize chute) | black | 37 | Input 18 | `PrizeIn` |
+| IR sensor E18-D80NK (prize exit) | black | 37 | Input 18 | `PrizeIn` |
 | Vacuum solenoid valve | black | 29 | Output 8 | `VacOut` |
 
 Funny detail: the colours of the button wires are the same as the buttons
@@ -77,10 +77,16 @@ Mean Well **LRS-100-24**: 100-240 V AC in (white wires on L and N), 24 V DC /
 
 ## Infrared sensor (E18-D80NK)
 
-In the prize chute of the cabinet, to see the capsule falling (WIN / MISS). It
-works at 5 V, so a HW-316 converter (24 V to 5 V) feeds only this sensor.
+In front of the PRIZE tray, to see the capsule coming out (WIN / MISS). It's a
+5 V sensor and can't take the 24 V of the cell, so a HW-316 converter (24 V to
+5 V) feeds only this sensor.
 Brown +5 V, blue 0 V, black NPN output to pin 37 (Input 18). How the program
 uses it is in the [Task 3 README](../README.md#win--miss-with-the-infrared-sensor-v131).
+
+<p align="center">
+  <img src="../../media/task3-ir-sensor.jpg" width="360"><br>
+  <sub>The infrared sensor E18-D80NK in front of the PRIZE tray, pointing at the exit</sub>
+</p>
 
 ## Vacuum switch (Chelic PSV-40-02-PT)
 

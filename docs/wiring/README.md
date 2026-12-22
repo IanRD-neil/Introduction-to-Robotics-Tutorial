@@ -55,8 +55,9 @@ also as PNG below)
 
 ![Fig. 3](robot2-cell-wiring-fig3.png)
 
-The E18-D80NK needs 5 V, so we put a HW-316 step-down converter (24 V to 5 V)
-that only feeds the sensor. The signal wire (black, NPN output) goes directly
+The cell works with 24 V, but the E18-D80NK is a 5 V sensor and can't take
+24 V. So we had to put a HW-316 step-down converter (24 V to 5 V) that only
+feeds the sensor. The signal wire (black, NPN output) goes directly
 to pin 37 (Input 18), with the common of inputs 16-23 at +24 V (pin 34).
 
 | From | To | Wire | Function |
@@ -67,9 +68,14 @@ to pin 37 (Input 18), with the common of inputs 16-23 at +24 V (pin 34).
 | PS2 OUT- | B2 GND | blue | sensor return |
 | B2 OUT | X1 pin 37 (Input 18) | black | presence detection |
 
-**To check:** the sensor runs at 5 V but its output is connected to a 24 V
-input circuit. We still didn't verify the maximum off-state voltage of the
-sensor output, so this connection is drawn as installed, not as approved.
+**Note:** the converter solves the supply of the sensor. The output wire still
+goes directly to an input whose common is at +24 V, and we didn't check in the
+datasheet how much voltage that output can take, so it is drawn as installed.
+
+<p align="center">
+  <img src="../../media/task3-ir-sensor.jpg" width="360"><br>
+  <sub>The infrared sensor E18-D80NK in front of the PRIZE tray, pointing at the exit</sub>
+</p>
 
 ## Remote control reminder
 

@@ -259,7 +259,7 @@ Game rules:
 - The time counts down on the screen during the sweeps (the sweeps go in
   small CP steps, `HmiSweepStep` = 32 mm, and the time is checked at every step). If
   it reaches 0, the claw goes down where it is (`ClawTimeUp`).
-- WIN / MISS is decided by the IR sensor of the prize chute (input 18), see the
+- WIN / MISS is decided by the IR sensor of the prize exit (input 18), see the
   [Task 3 README](../task3-custom-project/README.md#win--miss-with-the-infrared-sensor-v131).
 
 ### The screen (window 11 "CLAW")

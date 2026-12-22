@@ -58,7 +58,7 @@ three tasks:
 
 - **Robot:** Epson C3-A600S (6-axis), programmed in **Epson RC+** with the SPEL+ language.
 - **End effector:** vacuum nozzle. The vacuum is switched with **output bit 8** (`On 8` / `Off 8`).
-- **Sensors:** vacuum pressure switch (inputs 16 and 17) and, since Dec 21, an **infrared sensor E18-D80NK** in the prize chute of Task 3 (input 18), which decides WIN / MISS.
+- **Sensors:** vacuum pressure switch (inputs 16 and 17) and, since Dec 21, an **infrared sensor E18-D80NK** in front of the prize tray of Task 3 (input 18, fed with 5 V by a converter), which decides WIN / MISS.
 - **Fixtures on the table:** infeed (stacks of parts), alignment station, tray ("part rack") and the TCP setup tool.
 - **Parts:** round tokens and rectangular blocks (20 x 24 mm), both 6 mm thick.
 
@@ -147,5 +147,5 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
 | Dec 13, 2026 (night) | HMI working: one RC+ project (`Final_HMI`) with the three tasks, and from the Weintek screen we can log in, choose Task 1/2/3 and START / PAUSE / CONTINUE / STOP / RESET. Found that the Weintek driver reads the RC+ 5 status shifted by one flag and fixed the lamp addresses. Started the Task 3 "joystick" mode for the HMI. |
 | Dec 14, 2026 | Task 1 with the tray in a new position and rotated: new Local 2 and Local 3, all points taught again and the moves of the program adjusted (pockets now along X). Ran Task 1 and Task 2 in the RC+ simulator with a virtual controller, our layout and a CAD model of the end effector. |
 | Dec 21, 2026 | New version (v3) of the cell wiring diagram: as-built wiring of the vacuum, pressure switch, I/O box and HMI, plus the new infrared sensor E18-D80NK on Input 18 (with a HW-316 24 V to 5 V converter). |
-| Dec 21, 2026 | Task 3 on the HMI: the controller ignores memory writes from the network, so every button of the CLAW screen starts its own short program. Continuous sweeps with two STOP buttons, countdown (EASY 30 s / HARD 20 s), DEMO, RESET SCORE and score on the screen. Music on the notebook (Modbus from the HMI). The vacuum with the printed capsules was not reliable, so WIN / MISS is now decided by an IR sensor in the prize chute (input 18). Cabinet moved, P20-P22 taught again. New cell wiring diagram (v3). |
+| Dec 21, 2026 | Task 3 on the HMI: the controller ignores memory writes from the network, so every button of the CLAW screen starts its own short program. Continuous sweeps with two STOP buttons, countdown (EASY 30 s / HARD 20 s), DEMO, RESET SCORE and score on the screen. Music on the notebook (Modbus from the HMI). The vacuum with the printed capsules was not reliable, so WIN / MISS is now decided by an IR sensor at the prize exit (input 18). Cabinet moved, P20-P22 taught again. New cell wiring diagram (v3). |
 | Dec 22, 2026 | Added the final files from the lab notebook: RC+ project `Final_HMI` (v1.31) with its three point files, and the real Task 3 points of Dec 13 and Dec 21. Final CLAW screen of the HMI, and the v3 wiring diagram also in the Task 3 folder. |

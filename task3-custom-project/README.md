@@ -4,8 +4,9 @@
 **HMI touch screen**, like a real arcade machine: MACHINE ON, PLAY, two STOP
 buttons, DROP, EASY / HARD level with a countdown, DEMO mode, score, and music
 on the notebook. The claw grabs our printed prize capsules with the vacuum and
-drops them in the prize hole. An **infrared sensor (E18-D80NK) in the prize
-chute, on input 18,** sees the capsule falling and decides **WIN or MISS**.
+drops them in the prize hole. An **infrared sensor (E18-D80NK) in front
+of the prize tray, on input 18,** sees the capsule coming out and decides **WIN
+or MISS**.
 
 How it got here:
 
@@ -68,7 +69,7 @@ prizes are 3D-printed capsules (32 mm diameter, 20 mm high) with a candy inside.
    stops it over the prize.
 5. **DROP:** it goes down with the vacuum on, lifts the capsule, takes it to the
    hole and releases it. If the time runs out before, it goes down where it is.
-6. If the infrared sensor sees the capsule falling, the screen shows the win
+6. If the infrared sensor sees the capsule coming out, the screen shows the win
    message, WINS goes up by 1 and there are 3 short beeps. If not, it's a miss
    (1 long beep).
 7. **END** turns the machine off. **DEMO** makes the robot play one game alone,
@@ -228,21 +229,28 @@ from -20 to -57 kPa). We tried several ideas in one day:
 | v1.25 | Also use OUT2 (white wire, input 17) as a "weak grip" level | better, but still wrong sometimes |
 | v1.29 | Relative check: count how many outputs are ON with the free nozzle just before going down, and win if more are ON above the hole | depended on the setting of that day |
 | v1.30 | Win if the grip was seen at the bottom OR above the hole | the free vacuum still changed too much |
-| v1.31 | **IR sensor in the prize chute** | the sensor sees the capsule falling, no thresholds |
+| v1.31 | **IR sensor at the prize exit** | the sensor sees the capsule coming out, no thresholds |
 
 ### WIN / MISS with the infrared sensor (v1.31)
 
-We got an infrared proximity sensor **E18-D80NK** and put it in the prize
-chute of the cabinet. It works at 5 V, so it is fed by a HW-316 converter
-(24 V to 5 V), and its NPN output goes to **input 18** (pin 37). Wiring:
+We got an infrared proximity sensor **E18-D80NK** and put it in front of the
+PRIZE tray, pointing at the exit where the capsules come out. It can't be fed
+with 24 V like the rest of the cell (it's a 5 V sensor), so we had to add a
+**HW-316 converter (24 V to 5 V)** only for it. Its NPN output goes to **input
+18** (pin 37). Wiring:
 [`docs/wiring/`](../docs/wiring/README.md#fig-3---ir-sensor-e18-d80nk-and-hw-316-converter).
+
+<p align="center">
+  <img src="../media/task3-ir-sensor.jpg" width="360"><br>
+  <sub>The infrared sensor E18-D80NK in front of the PRIZE tray, pointing at the exit</sub>
+</p>
 
 How the program uses it (`PrizeDropped`, `PrizeIn = 18`, `PrizeWait = 3.0`):
 
 1. The claw carries the prize over the hole, as before.
 2. Just before releasing, it reads the sensor (its "rest" state).
 3. It turns the vacuum off and waits up to 3 s for the sensor to **change**.
-   Changed = the capsule fell through the chute = **YOU WIN**. No change in
+   Changed = the capsule came out = **YOU WIN**. No change in
    3 s = **Missed**.
 
 Because it waits for a change, it works with a NO or an NC sensor. `Wait
@@ -279,7 +287,7 @@ reach the sensor, `PrizeWait` has to be bigger.
 | Red / orange / green / blue / white buttons | Input 0 / 1 / 2 / 3 / 4 | 2 / 3 / 4 / 5 / 6 (common on pin 1) |
 | Vacuum switch OUT1 (prize held) | Input 16 | 35 |
 | Vacuum switch OUT2 (weak grip, v1.25-v1.30) | Input 17 | 36 |
-| IR sensor of the prize chute (WIN / MISS, v1.31) | Input 18 | 37 |
+| IR sensor of the prize exit (WIN / MISS, v1.31) | Input 18 | 37 |
 | Vacuum | Output 8 | 29 |
 | Buzzer (yellow cable) | Output 12 | pin 44 |
 | I/O box power: brown (+24 V), black (0 V) | free +V and -V terminals of the 24 V supply | |
@@ -362,5 +370,5 @@ first) and doesn't cut the program.
 - [x] Printed capsules as prizes
 - [x] Wiring diagram (PDF) and CAD files in the repo (Dec 13)
 - [x] HMI screen to play the claw machine (Dec 21)
-- [x] Real WIN / MISS with an IR sensor in the prize chute (Dec 21)
+- [x] Real WIN / MISS with an IR sensor at the prize exit (Dec 21)
 - [x] Music on the notebook (EASY / HARD music, win and lose sounds)

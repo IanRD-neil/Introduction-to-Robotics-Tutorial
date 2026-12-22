@@ -2,17 +2,20 @@
 
 Wiring of the I/O that the claw machine uses on Robot 2. Most of the cell was
 already wired by the lab (terminal board, power supply, valves, sensors). For
-Task 3 we only added the **buzzer wire** and the **power of the I/O box**, and
-we found which pin is which I/O.
+Task 3 we added the **buzzer wire**, the **power of the I/O box** and the
+**infrared sensor of the prize chute** (Dec 21), and we found which pin is
+which I/O.
 
-**Wiring diagram:** [`task3-wiring-diagram.pdf`](task3-wiring-diagram.pdf)
-(also as [PNG](task3-wiring-diagram.png) and [SVG](task3-wiring-diagram.svg))
+**Wiring diagram (v3, Dec 21):** [`robot2-cell-wiring.pdf`](../../docs/wiring/robot2-cell-wiring.pdf)
 
-![Wiring diagram](task3-wiring-diagram.png)
+![Wiring of the vacuum pickup, IR sensor and operator controls](../../docs/wiring/robot2-cell-wiring-fig1.png)
 
-For the as-built wiring of the whole cell (vacuum, pressure switch, IR
-sensor, 24 V, network and HMI), see
-[`docs/wiring/`](../../docs/wiring/README.md).
+The IR sensor with its 24 V to 5 V converter:
+
+![IR sensor E18-D80NK and HW-316 converter](../../docs/wiring/robot2-cell-wiring-fig3.png)
+
+The page with the network, the HMI and the pneumatics, and the explanation of
+every figure, are in [`docs/wiring/`](../../docs/wiring/README.md).
 
 ## How the I/O gets to the controller
 
@@ -52,6 +55,7 @@ because pin 7 is Input 5. The table of the RC180 manual:
 | I/O box power | brown / black | - | free +V / -V terminals of the 24 V supply | |
 | Vacuum switch OUT1 | black | 35 | Input 16 | `VacIn` |
 | Vacuum switch OUT2 | white | 36 | Input 17 | not used |
+| IR sensor E18-D80NK (prize chute) | black | 37 | Input 18 | `PrizeIn` |
 | Vacuum solenoid valve | black | 29 | Output 8 | `VacOut` |
 
 Funny detail: the colours of the button wires are the same as the buttons
@@ -80,6 +84,8 @@ measured values are in the [Task 3 README](../README.md#did-you-really-win-vacuu
 In the photo below it shows 0.3 kPa because the vacuum is off.
 
 ## Photos
+
+(From Dec 13, before we added the IR sensor on pin 37.)
 
 <table>
   <tr>

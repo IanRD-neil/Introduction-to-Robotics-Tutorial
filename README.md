@@ -89,7 +89,7 @@ countdown, EASY / HARD levels, DEMO mode and music on the notebook.
 │   ├── README.md                 <- how the claw machine works, I/O and remote control
 │   ├── Main.prg                  <- SPEL+ program (game + I/O test)
 │   ├── Points.pts                <- points of the project (P20-P22 for Task 3)
-│   ├── wiring/                   <- wiring diagram (PDF), I/O pin table, photos of the panel
+│   ├── wiring/                   <- wiring of the claw machine (diagram v3), I/O pin table, photos of the panel
 │   └── cad/                      <- 3D-printed cabinet and capsules (STL, STEP, CadQuery code)
 ├── simulation/
 │   ├── README.md                 <- Task 1 and Task 2 in the RC+ simulator (virtual controller, layout, times)
